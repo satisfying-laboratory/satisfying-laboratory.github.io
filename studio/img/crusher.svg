@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs>
+<radialGradient id="bg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#3a0714"/><stop offset="1" stop-color="#07030a"/></radialGradient>
+<filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="120" height="120" fill="url(#bg)"/>
+<circle cx="60" cy="60" r="46" fill="none" stroke="#ff3355" stroke-width="4" filter="url(#gl)"/>
+<rect x="30" y="38" width="60" height="8" rx="4" fill="#ffd23f" filter="url(#gl)"/>
+<rect x="30" y="74" width="60" height="8" rx="4" fill="#ffd23f" filter="url(#gl)"/>
+<circle cx="44" cy="60" r="7" fill="#ff5fd2" filter="url(#gl)"/>
+<circle cx="60" cy="60" r="7" fill="#ffffff" filter="url(#gl)"/>
+<circle cx="76" cy="60" r="7" fill="#ff8a3d" filter="url(#gl)"/>
+</svg>

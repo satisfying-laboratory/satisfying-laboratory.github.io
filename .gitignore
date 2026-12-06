@@ -1,2 +1,7 @@
 _apercu/
 .claude/
+# never published: build scripts, database and payment code, downloaded videos, video projects
+_outils/
+ateliers/
+productions/
+youtube/
