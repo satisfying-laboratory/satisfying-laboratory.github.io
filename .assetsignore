@@ -1,0 +1,10 @@
+# Files of the repository that are not part of the site: Cloudflare does not publish them.
+.git
+.github
+.gitignore
+.assetsignore
+.nojekyll
+wrangler.jsonc
+*.bat
+node_modules
+.wrangler

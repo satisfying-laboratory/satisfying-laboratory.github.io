@@ -1,0 +1,10 @@
+{
+  // Cloudflare: the whole repository is the site (plain files, nothing to build).
+  // The name must stay the same as the project name in the Cloudflare dashboard.
+  "name": "satisfyinglaboratory",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}
