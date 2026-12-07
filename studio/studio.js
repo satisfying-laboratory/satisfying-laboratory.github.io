@@ -115,9 +115,10 @@
   /* "Report it" under the export button: opens an e-mail to us, already filled with what helps to find the bug (the kind of
      video, its seed, the browser). The person sees it all and sends it, or not. */
   const BUG_EMAIL = CONTACT_EMAIL || "contact@satisfyinglaboratory.com";
-  if ($("slBug")) $("slBug").addEventListener("click", () => {
+  // the link is under the export button, and in the plans box (on phones, where the export area keeps only the essentials)
+  for (const a of document.querySelectorAll("[data-bug]")) a.addEventListener("click", () => {
     let info = ""; try { info = "Video: " + cur + ", seed " + getParams().seed + "\nBackground: " + (BGFX.mode === "none" ? "none" : BGFX.shown || BGFX.kind) + "\nBrowser: " + navigator.userAgent; } catch {}
-    $("slBug").href = "mailto:" + BUG_EMAIL + "?subject=" + encodeURIComponent("Bug report") + "&body=" + encodeURIComponent("What I did:\n\nWhat I saw:\n\n\n(Added by the Studio, to help us find it)\n" + info);
+    a.href = "mailto:" + BUG_EMAIL + "?subject=" + encodeURIComponent("Bug report") + "&body=" + encodeURIComponent("What I did:\n\nWhat I saw:\n\n\n(Added by the Studio, to help us find it)\n" + info);
     track("bug_link");
   });
   const contactHtml = () => CONTACT_EMAIL ? `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>` : `us (see the <a href="../legal.html" target="_blank" rel="noopener">legal notice</a>)`;
@@ -1454,15 +1455,21 @@
   const aacSupported = async () => { try { return !!(await AudioEncoder.isConfigSupported(AAC)).supported; } catch { return false; } };
   let aacOk = true, noticeHidden = false;
   function notice(force) {
-    let text = "";
-    if (INAPP) text = (INAPP === "app" ? "You're in an app's built-in browser." : "You're in the " + INAPP + " browser.")
-      + " It can't save your video and may not keep you signed in. Tap ••• (top right), then “Open in " + (IOS ? "Safari" : "browser")
-      + "”. Or copy the link and paste it in " + (IOS ? "Safari." : "Chrome.");
-    else if (!canExport) text = "This browser can't make video files. To export, open this page in an up-to-date Chrome, Edge or Safari. You can still try everything here.";
-    else if (!aacOk) text = "In this browser the sound of your video will be in Opus, which iPhones and TikTok often can't play. For a video that plays everywhere, export from Safari, or from Chrome or Edge on a phone, Windows or a Mac.";
-    if (force) noticeHidden = false;
-    $("slNoticeText").textContent = text; $("slNotice").hidden = !text || noticeHidden; $("slNoticeCopy").hidden = !INAPP;
+    let text = "", short = "";   // short: the one line shown on phones (a tap on it shows the whole text)
+    if (INAPP) {
+      text = (INAPP === "app" ? "You're in an app's built-in browser." : "You're in the " + INAPP + " browser.")
+        + " It can't save your video and may not keep you signed in. Tap ••• (top right), then “Open in " + (IOS ? "Safari" : "browser")
+        + "”. Or copy the link and paste it in " + (IOS ? "Safari." : "Chrome.");
+      short = "To save your video, open this page in " + (IOS ? "Safari." : "your browser.");
+    }
+    else if (!canExport) { text = "This browser can't make video files. To export, open this page in an up-to-date Chrome, Edge or Safari. You can still try everything here."; short = "This browser can't export: use Chrome, Edge or Safari."; }
+    else if (!aacOk) { text = "In this browser the sound of your video will be in Opus, which iPhones and TikTok often can't play. For a video that plays everywhere, export from Safari, or from Chrome or Edge on a phone, Windows or a Mac."; short = "Sound from this browser may not play on iPhone or TikTok."; }
+    if (force) { noticeHidden = false; $("slNotice").classList.add("open"); }
+    $("slNoticeText").textContent = text; $("slNoticeShort").textContent = short;
+    $("slNotice").hidden = !text || noticeHidden; $("slNoticeCopy").hidden = !INAPP;
   }
+  // phones show these warnings on one line: a tap on the text opens the whole of it, another tap closes it
+  for (const id of ["slNotice", "slLag"]) $(id).querySelector("p").addEventListener("click", () => $(id).classList.toggle("open"));
   $("slNoticeHide").addEventListener("click", () => { noticeHidden = true; $("slNotice").hidden = true; });
   $("slNoticeCopy").addEventListener("click", async () => {
     const url = location.origin + location.pathname, b = $("slNoticeCopy");

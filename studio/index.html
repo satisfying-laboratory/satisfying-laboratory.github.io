@@ -11,7 +11,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%2307030a'/%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='%23ff2d6f' stroke-width='3'/%3E%3Ccircle cx='35' cy='24' r='4.5' fill='%23ffd23f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts.css?v=79937f3f">
-<link rel="stylesheet" href="studio.css?v=8e3f1a4b">
+<link rel="stylesheet" href="studio.css?v=c0cc223f">
 </head>
 <body>
 <header class="top">
@@ -56,16 +56,16 @@
       <h2 id="slCatTitle"></h2>
       <p class="sl-hint" id="slCatHint"></p>
     </header>
-    <div class="sl-lag" id="slLag" role="status" hidden>
-      <p><b>Slow preview on this device.</b> <span id="slLagText"></span></p>
+    <div class="sl-lag sl-banner" id="slLag" role="status" hidden>
+      <p><b>Slow preview<span class="t-long"> on this device</span>.</b> <span id="slLagText" class="t-long"></span><span class="t-short">Your export will still be smooth.</span></p>
       <button type="button" id="slLagFix" class="sl-btn">Bigger balls</button>
-      <button type="button" id="slLagClose" class="sl-btn">Hide</button>
+      <button type="button" id="slLagClose" class="sl-btn sl-x" aria-label="Hide"><span class="b-long">Hide</span><span class="b-short" aria-hidden="true">✕</span></button>
     </div>
     <div class="sl-body" id="slTune"></div>
     <footer class="sl-foot">
-      <div class="sl-notice" id="slNotice" role="status" hidden>
-        <p id="slNoticeText"></p>
-        <div class="sl-notice-b"><button type="button" id="slNoticeCopy" class="sl-btn gold small" hidden>Copy the link</button><button type="button" id="slNoticeHide" class="sl-btn small">Hide</button></div>
+      <div class="sl-notice sl-banner" id="slNotice" role="status" hidden>
+        <p><span id="slNoticeText" class="t-long"></span><span id="slNoticeShort" class="t-short"></span></p>
+        <div class="sl-notice-b"><button type="button" id="slNoticeCopy" class="sl-btn gold small" hidden><span class="b-long">Copy the link</span><span class="b-short">Copy link</span></button><button type="button" id="slNoticeHide" class="sl-btn small sl-x" aria-label="Hide"><span class="b-long">Hide</span><span class="b-short" aria-hidden="true">✕</span></button></div>
       </div>
       <div id="slProgress" hidden>
         <div class="bar"><i id="slBar"></i></div>
@@ -79,7 +79,7 @@
       </div>
       <p class="sl-hint" id="slWm"></p>
       <p class="sl-hint sl-tech">1080 × 1920, 60 fps, with sound. Unlimited videos.</p>
-      <p class="sl-hint sl-bug">Spotted a bug? <a id="slBug" href="mailto:contact@satisfyinglaboratory.com?subject=Bug%20report">Report it</a>: it helps us fix it fast.</p>
+      <p class="sl-hint sl-bug">Spotted a bug? <a id="slBug" data-bug href="mailto:contact@satisfyinglaboratory.com?subject=Bug%20report">Report it</a>: it helps us fix it fast.</p>
     </footer>
   </aside>
   <div id="slHold" hidden></div>
@@ -1274,7 +1274,7 @@ void main() {
   <p class="sl-hint" id="slAccount" hidden>Signed in as <b id="slAccountMail"></b> · <button type="button" id="slSignOut" class="linkish">Sign out</button></p>
   <details class="sl-acc" id="slHistoryBox" hidden><summary>Your exports</summary><ol id="slHistory"></ol></details>
   <details class="sl-acc" id="slDeleteBox" hidden><summary>Delete my account</summary><p class="sl-hint" id="slDeleteText"></p></details>
-  <p class="sl-hint sl-legal"><a href="../terms.html" target="_blank" rel="noopener">Terms</a> · <a href="../privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="../legal.html" target="_blank" rel="noopener">Legal notice</a></p>
+  <p class="sl-hint sl-legal"><a href="../terms.html" target="_blank" rel="noopener">Terms</a> · <a href="../privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="../legal.html" target="_blank" rel="noopener">Legal notice</a> · <a data-bug href="mailto:contact@satisfyinglaboratory.com?subject=Bug%20report">Report a bug</a></p>
 </dialog>
 <dialog id="slAuth">
   <form method="dialog"><button class="x" aria-label="Close">×</button></form>
@@ -1312,6 +1312,6 @@ void main() {
 <script src="bounce.js?v=5cd7d9d6"></script>
 <script src="music.js?v=259bf965"></script>
 <script src="smooth.js?v=5e50522c"></script>
-<script src="studio.js?v=9b9e996b"></script>
+<script src="studio.js?v=5d297173"></script>
 </body>
 </html>

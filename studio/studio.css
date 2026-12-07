@@ -15,6 +15,11 @@ a{color:inherit}
 
 /* the Atelier's own panel stays in the page (the engine reads it) but is never shown */
 .panel,.splitter,.transport,.hud,.wbtns{display:none!important}
+/* the Atelier's line under its preview speaks French and belongs to its own guided panel: never shown here (on phones,
+   even empty, it took a row of the grid under the preview) */
+.stage-msg{display:none!important}
+/* the warnings have a long text (PC, or opened with a tap on phones) and a short one (phones) */
+.t-short,.b-short{display:none}
 
 .top{height:var(--topH);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 max(16px,env(safe-area-inset-left,0px))}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;text-transform:uppercase;font-size:clamp(10px,3vw,13px);letter-spacing:.05em;text-decoration:none;white-space:nowrap;min-width:0}
@@ -246,8 +251,39 @@ dialog .sl-hint{margin-top:10px}
   #slWm{font-size:11px;text-align:center}
   .themes img{width:58px;height:58px;border-radius:13px}
 }
+/* Phone: the room goes to the settings. The warnings are one line with a cross (a tap on the text shows all of it), the
+   export area keeps the button and one line, the preview and its buttons are a little tighter. */
+@media (max-width:899px){
+  .stage{gap:6px 12px;padding:2px 12px 6px}
+  .screen{height:min(30dvh,calc((100vw - 150px) * 16 / 9))}
+  .sl-transport{gap:6px}
+  .sl-transport .sl-btn{height:36px}
+  .sl-transport #slPlay{height:44px}
+  .sl-head{padding:8px 14px 0}
+  .sl-body{padding-top:8px}
+  .sl-banner .t-long,.sl-banner .b-long{display:none}
+  .sl-banner .t-short,.sl-banner .b-short{display:inline}
+  .sl-banner.open .t-long{display:inline}
+  .sl-banner.open .t-short{display:none}
+  .sl-banner p{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .sl-banner:not(.open) p{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  .sl-banner .t-short::after{content:" More";color:var(--gold);font-weight:800}
+  .sl-banner.open p::after{content:" Less";color:var(--gold);font-weight:800}
+  .sl-banner .sl-btn{height:30px;font-size:10.5px;padding:0 10px;flex:none}
+  .sl-banner .sl-x{width:30px;padding:0;font-size:13px}
+  .sl-lag{flex-wrap:nowrap;gap:8px;padding:7px 12px 7px 14px;font-size:12px;line-height:1.35}
+  .sl-lag p{flex:1 1 auto}
+  .sl-lag.open{flex-wrap:wrap}
+  .sl-lag.open p{flex-basis:100%}
+  .sl-notice{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 8px 7px 12px;font-size:12px;line-height:1.35}
+  .sl-notice.open{grid-template-columns:1fr}
+  .sl-notice-b{flex-wrap:nowrap}
+  #slWm{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}
+  .sl-bug{display:none}
+}
 @media (max-width:429px){.logo em{display:none}}
-@media (max-width:899px) and (max-height:620px){.screen{height:28dvh}.sl-foot #slWm{display:none}}
+@media (max-width:899px) and (max-height:700px){.screen{height:26dvh}.sl-transport .sl-btn{height:34px}.sl-transport #slPlay{height:40px}.sl-bigbtn{width:28px;height:28px;right:4px;top:4px}.sl-bigbtn svg{width:15px;height:15px}}
+@media (max-width:899px) and (max-height:620px){.screen{height:24dvh}.sl-foot #slWm{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ---- buttons with some weight: they sink when pressed, bounce back, and a ripple leaves from the finger */
