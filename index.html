@@ -102,6 +102,12 @@ input[type=email]:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mi
 .btn[disabled]{opacity:.6}
 .btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line);box-shadow:none;line-height:51px}
 .fine{font-size:11.5px;color:var(--mute);text-align:center;margin:10px 0 0}
+.fine .earn-link{color:var(--gold);font-weight:800;text-decoration:none}
+.fine .earn-link:hover{text-decoration:underline}
+.paid{max-width:420px;margin:0 auto 22px;text-align:center;background:var(--panel);border:1.5px solid var(--gold);border-radius:18px;padding:18px 16px}
+.paid b{display:block;font-size:clamp(38px,11vw,52px);line-height:1;color:var(--gold)}
+.paid span{display:block;font-weight:800;margin-top:8px;font-size:15px}
+.paid small{display:block;color:var(--mute);margin-top:6px;font-size:12px}
 .err{color:#ff8a8a;font-size:13px;margin:8px 0 0;min-height:1em}
 .hp{position:absolute;left:-9999px;opacity:0}
 .done h2{font-size:26px;color:var(--gold)}
@@ -242,12 +248,13 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb
 
   <main>
   <div class="hero">
-    <a class="proof" href="#proof"><b>7M+ views</b> on TikTok in one week</a>
+    <a class="proof" href="#proof"><b>15M+ views</b> on TikTok in 7 days</a>
     <h1>Make videos like this. <em>In a few clicks.</em></h1>
     <p class="sub">Pick a theme, tune it, export a ready-to-post MP4 for TikTok, Reels &amp; Shorts. No editing. No code.</p>
     <div class="go post">
       <a class="btn" href="studio/" id="goStudio">Open the studio</a>
       <p class="fine">Free: unlimited Horseshoes videos like this one. No card needed.</p>
+      <p class="fine"><a class="earn-link" href="#earn">We earned €300+ on TikTok in 2 days. Pro makes videos over 1 minute, the length that gets paid →</a></p>
     </div>
 
     <div class="visual">
@@ -352,6 +359,21 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb
     <p class="note">View counts on TikTok on 5 December 2026. Results like these are not guaranteed: every account is different.</p>
   </section>
 
+  <section id="earn" class="post">
+    <p class="kick">Why Pro</p>
+    <h2>Long enough to get paid</h2>
+    <p class="lead">TikTok's Creator Rewards Program only pays for videos over 1 minute. Free videos stop at 40 s. Pro makes them up to 70 s.</p>
+    <div class="paid"><b>€300+</b><span>paid to our own account by TikTok's Creator Rewards, in 2 days</span><small>Our videos made 15M+ views in 7 days · December 2026</small></div>
+    <div class="why">
+      <article><h3>Over 1 minute, in one click</h3><p>Pick 60–70 s under Video length. The studio works out the speed and the pops to fill the whole minute.</p></article>
+      <article><h3>No watermark</h3><p>Post the video as your own, or put your @name on it.</p></article>
+      <article><h3>A new look every post</h3><p>5 crushers, 3 themes, 21 palettes and animated backgrounds, so your videos don't all look the same.</p></article>
+      <article><h3>Watch it before you pay</h3><p>Tune a 1-minute video in the studio and play it for free. Pro is $5.99 a month. Cancel anytime.</p></article>
+    </div>
+    <div class="cta"><a class="btn" href="studio/" id="goEarn">Try a 1-minute video</a></div>
+    <p class="note">Rewards are paid by TikTok, not by us. They need an eligible account (18 or older, 10,000 followers, 100,000 views in the last 30 days, in a country where the program runs) and original videos: check TikTok's own rules. The €300 are our own results, not typical ones: we cannot promise views or earnings.</p>
+  </section>
+
   <section id="themes">
     <p class="kick">Theme 01</p>
     <h2>Crusher</h2>
@@ -442,8 +464,8 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb
         <p class="price">$5.99<small>/ month</small></p>
         <p class="ogp">or $49.99 a year ($4.17 a month)</p>
         <ul class="perks">
+          <li>Videos <b>over 1 minute</b> (up to 70 s), long enough for TikTok's Creator Rewards</li>
           <li><b>Every theme and crusher</b>, and each new one</li>
-          <li>Videos <b>up to 70 s</b></li>
           <li><b>Animated backgrounds</b> behind the arena</li>
           <li><b>Your own song</b> in the Music theme</li>
           <li>All 21 palettes and 10 text styles</li>
@@ -468,7 +490,7 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb
       <details><summary>Is there a watermark?</summary><p class="a">On the free plan, videos carry a small “Satisfying Laboratory” watermark. Pro removes it, or shows your own @name in its place.</p></details>
       <details><summary>Does it work on my phone?</summary><p class="a">The studio runs in your phone's browser. Exporting needs a recent browser and may not work on older phones. If you open the site inside TikTok or Instagram, the studio tells you how to open it in your usual browser.</p></details>
       <details><summary>Do I need a password?</summary><p class="a">No. You only need an account to export. You type your email, we send you a 6-digit code, and you are signed in.</p></details>
-      <details><summary>Can I post the videos and earn money with them?</summary><p class="a">Yes. The videos you export are yours. You can post them anywhere, including for commercial use. On the free plan they carry our watermark, which must not be removed. We cannot promise views: every account is different.</p></details>
+      <details><summary>Can I post the videos and earn money with them?</summary><p class="a">Yes. The videos you export are yours. You can post them anywhere, including for commercial use. On the free plan they carry our watermark, which must not be removed. TikTok's Creator Rewards Program only counts videos over 1 minute: Pro exports up to 70 s, the free plan up to 40 s. Those rewards are paid by TikTok to eligible accounts, under TikTok's rules. We cannot promise views or earnings: every account is different.</p></details>
       <details><summary>Can I use my own song and sounds?</summary><p class="a">Yes. You can add your own song to the Music theme and try it in the studio; exporting a Music video needs Pro. The Crusher theme lets you add your own pop and burst sounds. Your files stay in your browser and are never sent to us. You must have the right to use them.</p></details>
       <details><summary>How do I cancel?</summary><p class="a">At any time, from the studio: tap your plan (top right), then “Manage or cancel my subscription”. You keep Pro until the end of the period you paid for, and you are not charged again.</p></details>
       <details><summary>What do you keep about me?</summary><p class="a">On the waitlist: your email, the date, the site you came from and your answers to the optional questions. In the studio: your email, your plan and the list of your exports. No advertising or tracking cookies. Details in the <a href="privacy.html">privacy notice</a>.</p></details>

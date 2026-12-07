@@ -160,7 +160,8 @@
     $("slPlansTitle").textContent = wall ? "This video needs Pro" : pro ? "You are on Pro" : "Free and Pro";
     $("slPlansLead").textContent = wall ? "You can try everything here. To export this video, the free plan is missing:"
       : pro ? "Every theme and every crusher, videos up to 70 s, your own song, and no watermark."
-      : "The free plan exports Horseshoes videos up to " + FREE_MAX_S + " s. Everything else can be tried here, and Pro exports it.";
+      : "The free plan exports Horseshoes videos up to " + FREE_MAX_S + " s. Pro exports everything, up to 70 s: long enough for TikTok's Creator Rewards, which only counts videos over 1 minute.";
+    if (wall && uses.some(u => /^A video longer/.test(u))) $("slPlansLead").textContent = "You can try everything here. Pro exports videos over 1 minute, the length TikTok's Creator Rewards counts. The free plan is missing:";
     const ul = $("slUses"); ul.textContent = ""; ul.hidden = !wall;
     if (wall) for (const u of uses) ul.append(el("li", { text: u }));
     $("slMakeFree").hidden = !wall; $("slSignInPro").hidden = signedIn();
@@ -1229,6 +1230,7 @@
     const seg = (kind, label, list, cls) => el("div", { class: "field" }, label, el("div", { class: cls, role: "group", "aria-label": label }, ...list));
     const box = el("div", { id: "slTiming", class: "tm" },
       seg("band", "Video length", TM_BANDS.map(b => btn("band", b[0], b[1])), "seg"),
+      el("p", { class: "sl-hint", text: "60–70 s: over 1 minute, the length TikTok's Creator Rewards counts." }),
       seg("pace", "Crusher speed", TM_PACES.map(p => btn("pace", p[0], p[1])), "seg"),
       el("p", { class: "sl-hint", text: "The crusher starts at this speed and keeps speeding up until the end, to about twice as fast." }),
       seg("zone", "First pop", TM_ZONES.map(z => btn("zone", z[0], z[1], "")), "seg three"),
