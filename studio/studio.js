@@ -42,6 +42,14 @@
      keep exporting while their subscription runs. FREE_EXPORT = true would bring back the old free plan below: the free
      account would export Horseshoes up to 40 s, etc., with "Pro" marks on the other options (FREE_KINDS and so on). */
   const FREE_EXPORT = false, PRICE = "$29.99", PRICE_LATER = "$39.99";
+  // The launch offer ends on 31 December 2026 at midnight, Paris time (the same moment as on the home page). The price
+  // must really go up in Stripe on 1 January; after that moment the countdown and the launch lines hide themselves.
+  const LAUNCH_END = Date.parse("2026-12-31T23:59:59+01:00");
+  const launchLeft = () => {
+    const left = LAUNCH_END - Date.now(); if (left <= 0) return "";
+    const s = Math.floor(left / 1000), d = Math.floor(s / 86400), two = n => String(n).padStart(2, "0");
+    return (d ? d + "d " : "") + two(Math.floor(s % 86400 / 3600)) + "h " + two(Math.floor(s % 3600 / 60)) + "m " + two(s % 60) + "s";
+  };
   const FREE_KINDS = ["horseshoes"], FREE_MAX_S = 40, FREE_PALS = 4, FREE_STYLES = ["simple", "legende"];
   /* THE ANIMATED BACKGROUND (the engine's BGFX: 32 quiet moving decors behind the arena, drawn from the colours in use; the
      inside of the arena stays plain). Off by default. Like the rest, everyone can try it; FREE_BG says whether the free
@@ -176,8 +184,14 @@
     $("slWait").hidden = open || pro;
     track("plans_box", wall ? "wall" + (uses === true ? "" : ": " + uses.join(" + ")) : sub ? "subscriber" : pro ? "lifetime" : "plans");
     history();
+    launchTick(); clearInterval(launchTimer); if (!pro) launchTimer = setInterval(() => { if (!plans.open) clearInterval(launchTimer); else launchTick(); }, 1000);
     $("slPlansNote").textContent = pro ? "" : open ? "One payment, no subscription. Tax included. Founding member? Enter your code on the payment page." : "Lifetime access opens soon.";
     plans.showModal();
+  }
+  let launchTimer = 0;
+  function launchTick() {   // the countdown of the offers box; after the end, the launch lines go
+    const t = launchLeft(); $("slCdBox").hidden = !t; if (t) $("slCd").textContent = t;
+    const l = plans.querySelector(".later"); if (l) l.hidden = !t;
   }
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   async function history() {   // the account box: the last exports (table "exports"), and how to delete the account
@@ -1334,7 +1348,7 @@
     if (thanking) return;
     let t, label = "Export video";
     if (paid()) t = handleText ? "Your @name on the video, no watermark." : "No watermark on your videos.";
-    else if (!FREE_EXPORT) t = "Try everything for free. Exporting needs lifetime access: " + PRICE + " once, no subscription.";
+    else if (!FREE_EXPORT) t = "Try everything for free. Exporting needs lifetime access: " + PRICE + " once" + (LAUNCH_END > Date.now() ? " until 31 December (then " + PRICE_LATER + ")." : ", no subscription.");
     else {
       const u = proUses();
       if (u.length) { label = "Export with Pro"; t = "Pro in this video: " + u.join(" · ") + ". Watch it here as much as you like; exporting it needs Pro."; }

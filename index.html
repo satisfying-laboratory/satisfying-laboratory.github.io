@@ -215,6 +215,14 @@ h2{font-size:clamp(24px,6.4vw,38px);text-align:center}
 .plan .tag{position:absolute;top:16px;right:16px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:3px 9px;transition:.4s}
 .price{font-weight:800;font-size:40px;line-height:1;margin:10px 0 6px}
 .price small{font-size:13px;font-weight:500;color:var(--mute);margin-left:4px}
+.launchbar{display:block;text-align:center;text-decoration:none;background:linear-gradient(90deg,var(--accent),#ff8a3d,var(--gold));color:#1a0610;font-size:clamp(10px,3vw,12.5px);font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;line-height:1.35}
+.launchbar b{font-weight:800}
+.launchbar .launch-cd{font-variant-numeric:tabular-nums}
+.launch-line b{color:var(--gold)}
+.launch-line .launch-cd{font-variant-numeric:tabular-nums}
+.cdbox{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.cdbox span{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.cdbox b{font-size:20px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
 .ogp{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);margin:0;min-height:1.5em}
 .ogp.none{color:var(--mute)}
 .plan .perks{margin-top:12px}
@@ -282,6 +290,7 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb
 </style>
 </head>
 <body>
+<a class="launchbar post" href="#pricing" id="launchbar"><b>Launch offer</b> · Lifetime access <b>$29.99</b> until Dec 31, then $39.99 <span class="lb-cd">· <span class="launch-cd"></span> left</span></a>
 <div class="wrap">
   <header>
     <a class="logo" href="./"><svg viewBox="0 0 48 48" aria-hidden="true">
@@ -339,7 +348,8 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb
 
     <div class="go post">
       <a class="btn" href="studio/" id="goStudio">Open the studio, it's free</a>
-      <p class="fine">Try every theme free. Pay once to export: $29.99, no subscription.</p>
+      <p class="fine launch-line"><b>Launch offer:</b> pay once $29.99 until 31 December, then $39.99. Ends in <b class="launch-cd"></b>.</p>
+      <p class="fine">Try every theme free. No subscription.</p>
       <p class="fine"><a class="earn-link" href="#earn">Our 3 best videos earned €520+ on TikTok. See how →</a></p>
     </div>
 
@@ -549,7 +559,8 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb
         <span class="tag">Pay once</span>
         <h3>Lifetime access</h3>
         <p class="price">$29.99<small>once</small></p>
-        <p class="ogp">Launch price · $39.99 after launch</p>
+        <p class="ogp">Launch offer until 31 December · then $39.99</p>
+        <p class="cdbox launch-only"><span>Ends in</span><b class="launch-cd"></b></p>
         <ul class="perks">
           <li><b>Unlimited videos</b>, up to 70 s</li>
           <li><b>Every theme and crusher</b></li>
@@ -560,7 +571,7 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb
         </ul>
       </article>
     </div>
-    <p class="note">Tax included. One payment. Founding members from the waitlist: your half-price code is in your inbox.</p>
+    <p class="note">Tax included. One payment. The launch offer ends on 31 December 2026 at midnight (Paris time); from 1 January 2027 lifetime access is $39.99. Anyone who bought before keeps it. Founding members from the waitlist: your half-price code is in your inbox.</p>
     <div class="cta"><a class="btn" href="studio/">Try it free</a></div>
   </section>
 
@@ -569,7 +580,7 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb
     <p class="lead">The short answers. The full ones are in the <a href="terms.html">terms</a> and the <a href="privacy.html">privacy notice</a>.</p>
     <div class="faq">
       <details><summary>Is it free?</summary><p class="a">Trying it is. Every theme and every setting can be tuned and watched in the studio, with no account and no card. Exporting the MP4 needs lifetime access: $29.99, paid once.</p></details>
-      <details><summary>What is lifetime access?</summary><p class="a">One payment of $29.99 (launch price; it will be $39.99 after launch). No subscription. You export as many videos as you like, with every theme, every crusher and no watermark, for as long as Satisfying Laboratory runs. New themes and updates come regularly, and they are included.</p></details>
+      <details><summary>What is lifetime access?</summary><p class="a">One payment of $29.99 during the launch offer, until 31 December 2026. From 1 January 2027 it is $39.99. No subscription. You export as many videos as you like, with every theme, every crusher and no watermark, for as long as Satisfying Laboratory runs. New themes and updates come regularly, and they are included.</p></details>
       <details><summary>Is there a limit on the number of videos?</summary><p class="a">No. With lifetime access, videos are unlimited.</p></details>
       <details><summary>Is there a watermark?</summary><p class="a">The free preview shows a “Satisfying Laboratory” watermark. The videos you export with lifetime access have none, or show your own @name in its place.</p></details>
       <details><summary>Does it work on my phone?</summary><p class="a">The studio runs in your phone's browser. Exporting needs a recent browser and may not work on older phones. If you open the site inside TikTok or Instagram, the studio tells you how to open it in your usual browser.</p></details>
@@ -711,6 +722,27 @@ if (LAUNCHED) (function () {
   var stick = document.getElementById('stick'), go = document.getElementById('goStudio');
   function place() { var r = go.getBoundingClientRect(); stick.classList.toggle('on', r.bottom < 0 || r.top > innerHeight - 20); }
   addEventListener('scroll', place, { passive: true }); addEventListener('resize', place); addEventListener('load', place); place();
+})();
+
+/* LAUNCH OFFER: $29.99 until 31 December 2026 at midnight, Paris time; $39.99 from 1 January 2027 (the price must really
+   change in Stripe that day). A real countdown to that moment, the same for everyone. After it, every .launch-only,
+   the bar and the launch lines disappear by themselves. */
+var LAUNCH_END = Date.parse('2026-12-31T23:59:59+01:00');
+(function () {
+  var cds = document.querySelectorAll('.launch-cd');
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var left = LAUNCH_END - Date.now();
+    if (left <= 0) {
+      document.querySelectorAll('.launchbar,.launch-line,.launch-only').forEach(function (x) { x.hidden = true; });
+      return false;
+    }
+    var s = Math.floor(left / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    var t = (d ? d + 'd ' : '') + two(h) + 'h ' + two(m) + 'm ' + two(s % 60) + 's';
+    cds.forEach(function (c) { c.textContent = t; });
+    return true;
+  }
+  if (tick()) setInterval(tick, 1000);
 })();
 
 /* play gallery videos only when visible */
