@@ -11,7 +11,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%2307030a'/%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='%23ff2d6f' stroke-width='3'/%3E%3Ccircle cx='35' cy='24' r='4.5' fill='%23ffd23f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts.css?v=79937f3f">
-<link rel="stylesheet" href="studio.css?v=c0cc223f">
+<link rel="stylesheet" href="studio.css?v=99972a62">
 </head>
 <body>
 <header class="top">
@@ -1255,18 +1255,18 @@ void main() {
 </dialog>
 <dialog id="slPlans">
   <form method="dialog"><button class="x" aria-label="Close">×</button></form>
-  <h3 id="slPlansTitle">Free and Pro</h3>
+  <h3 id="slPlansTitle">Lifetime access</h3>
   <p class="sl-hint" id="slPlansLead"></p>
   <ul class="sl-uses" id="slUses" hidden></ul>
-  <div class="plans">
-    <div class="plan" data-plan="free"><h4>Free</h4><p class="price">$0</p><p>Unlimited videos<br><b>Horseshoes</b>, up to 40 s<br>4 palettes, 2 text styles<br>With our watermark</p></div>
-    <div class="plan hot" data-plan="pro"><h4>Pro</h4><p class="price">$5.99<small>/mo</small></p><p>Unlimited videos<br><b>Over 1 minute</b> (up to 70 s)<br><b>Every theme and crusher</b><br>Animated backgrounds, your song<br>No watermark, or your @name</p></div>
+  <div class="plans one">
+    <div class="plan hot" data-plan="pro"><h4>Lifetime access</h4><p class="price">$29.99<small> once</small></p><p class="later">Launch price · $39.99 after launch</p><p><b>Unlimited videos</b>, up to 70 s<br><b>Every theme and crusher</b>, 21 palettes<br>Animated backgrounds, your own song<br>No watermark, or your @name<br><b>New themes and updates, regularly</b></p></div>
   </div>
-  <button type="button" id="slBuy_year" class="sl-btn gold wide buy2" hidden>Pro for a year · $49.99<small>$4.17 a month, 30% less</small></button>
-  <button type="button" id="slBuy_month" class="sl-btn wide" hidden>Pro by the month · $5.99</button>
-  <a class="sl-btn gold wide" id="slWait" href="../#join">Join the waitlist: 50% off your first year</a>
+  <label class="sl-consent" id="slConsentBox" hidden><input type="checkbox" id="slConsent"><span>I want my access to start right away, and I understand that I lose my 14-day right of withdrawal once I export my first video. <a href="../terms.html" target="_blank" rel="noopener">Terms</a></span></label>
+  <p class="sl-cerr" id="slConsentErr" hidden>Please tick the box to continue.</p>
+  <button type="button" id="slBuy_lifetime" class="sl-btn gold wide buy2" hidden>Get lifetime access · $29.99<small>Pay once. No subscription.</small></button>
+  <a class="sl-btn gold wide" id="slWait" href="../#join">Join the list: we'll email you when it opens</a>
   <button type="button" id="slMakeFree" class="sl-btn wide" hidden>Make it a free video instead</button>
-  <p class="sl-hint" id="slSignInPro" hidden>Already Pro? <button type="button" class="linkish" id="slSignInProB">Sign in</button></p>
+  <p class="sl-hint" id="slSignInPro" hidden>Already bought it? <button type="button" class="linkish" id="slSignInProB">Sign in</button></p>
   <button type="button" id="slManage" class="sl-btn gold wide" hidden>Manage or cancel my subscription</button>
   <p class="sl-hint" id="slManageMail" hidden></p>
   <p class="sl-hint" id="slPlansNote"></p>
@@ -1279,7 +1279,7 @@ void main() {
 <dialog id="slAuth">
   <form method="dialog"><button class="x" aria-label="Close">×</button></form>
   <h3 id="slAuthTitle">Sign in</h3>
-  <p class="sl-hint">New here? It's free: unlimited Horseshoes videos, no card needed.</p>
+  <p class="sl-hint">New here? Your account is free. Exporting needs lifetime access, paid once.</p>
   <div id="slAuthStep1" class="authstep">
     <div id="slGoogleBox" class="authstep" hidden>
       <button type="button" id="slGoogle" class="sl-btn wide sl-google"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/></svg>Continue with Google</button>
@@ -1312,6 +1312,6 @@ void main() {
 <script src="bounce.js?v=5cd7d9d6"></script>
 <script src="music.js?v=259bf965"></script>
 <script src="smooth.js?v=5e50522c"></script>
-<script src="studio.js?v=fbb5f7f5"></script>
+<script src="studio.js?v=c18aefbf"></script>
 </body>
 </html>

@@ -37,10 +37,11 @@
      ?local=mock plays the account server with a pretend one (_outils/mock_supabase.js, never published).
      Anywhere else, if the account service could not load (ad blocker, network), the preview works but nothing can be exported. */
   const VKEY = "sl-variant", PKEY = "sl-plan", HKEY = "sl-handle";
-  /* FREE AND PRO. Videos are unlimited on both plans, and everything can be tried in the preview. The free plan EXPORTS:
-     the Horseshoes crusher, up to 40 s, with one of the first four palettes, one of the two free text styles, and our
-     watermark. Anything else is a Pro option: the panel marks it "Pro" and the check is made at export (proUses, below).
-     To move a lock, change these four values (and the same words in the plans box, index.html and terms.html). */
+  /* LIFETIME ACCESS (since 9 December 2026). Everything can be tried in the preview, for free, with our watermark on it.
+     EXPORTING needs lifetime access, paid once (plan "lifetime" in the profile). Pro subscribers from before (plan "pro")
+     keep exporting while their subscription runs. FREE_EXPORT = true would bring back the old free plan below: the free
+     account would export Horseshoes up to 40 s, etc., with "Pro" marks on the other options (FREE_KINDS and so on). */
+  const FREE_EXPORT = false, PRICE = "$29.99", PRICE_LATER = "$39.99";
   const FREE_KINDS = ["horseshoes"], FREE_MAX_S = 40, FREE_PALS = 4, FREE_STYLES = ["simple", "legende"];
   /* THE ANIMATED BACKGROUND (the engine's BGFX: 32 quiet moving decors behind the arena, drawn from the colours in use; the
      inside of the arena stays plain). Off by default. Like the rest, everyone can try it; FREE_BG says whether the free
@@ -92,12 +93,12 @@
   addEventListener("unhandledrejection", e => { const r = e.reason; report("promise: " + (r && (r.message || r.name) || r)); });
   for (const x of window.slEarlyErrors || []) report(x[0], x[1], x[2]);   // errors of the engine, before this file was there
   const NOSB_MSG = "The account service could not load. Check your connection or ad blocker, then reload.";
-  let user = null, profile = null, wantExport = false;
+  let user = null, profile = null, wantExport = false, wantBuy = false;
   const paid = () => OFFLINE ? get(PKEY, "free") === "paid" : !!profile && profile.plan !== "free";
   const signedIn = () => OFFLINE || !!user;
-  // Stripe payment links (Managed Payments) of the Pro plan: by the month ($5.99) and by the year ($49.99).
-  // Empty = Pro is not open yet: the box sends to the waitlist. See _outils/A_FAIRE_A_LA_MAIN.md, part 14.
-  const PAY_LINKS = { month: "https://buy.stripe.com/9B6dR93ai0pU79MdNvd7q03", year: "https://buy.stripe.com/fZu7sLeT0fkO51E8tbd7q04" };
+  // The Stripe payment link of lifetime access (one payment). Empty = not on sale: the box sends to the waitlist.
+  // See _outils/A_FAIRE_A_LA_MAIN.md, part 15.
+  const PAY_LINKS = { lifetime: "https://buy.stripe.com/dRmcN5dOW2y2eCe10Jd7q05" };
   // The Stripe customer portal ("https://billing.stripe.com/p/login/..."), where a subscriber changes or cancels their plan.
   // Empty: subscribers are asked to email CONTACT_EMAIL instead. See _outils/A_FAIRE_A_LA_MAIN.md.
   const PORTAL_LINK = "https://billing.stripe.com/p/login/6oU5kD6mu3C679M4cVd7q00";
@@ -126,9 +127,9 @@
   function paint() {
     const pro = paid();
     $("slCreditsN").textContent = "";
-    $("slCreditsL").textContent = !signedIn() ? "Sign in" : pro ? "Pro" : "Free plan";
+    $("slCreditsL").textContent = !signedIn() ? "Sign in" : !pro ? "Free" : profile && profile.plan === "pro" ? "Pro" : "Lifetime";
     $("slCredits").classList.toggle("pro", signedIn() && pro);
-    $("slPlanToggle").textContent = pro ? "Back to the free plan (offline test only)" : "Preview as Pro (offline test only)";
+    $("slPlanToggle").textContent = pro ? "Back to free (offline test only)" : "Preview with lifetime access (offline test only)";
     if (booted && locksShown !== null && locksShown !== !pro) build();   // the "Pro" marks of the panel follow the plan
     if (booted) planHint();
     if (typeof renderer !== "undefined" && !playing) renderer.draw(sim);
@@ -146,6 +147,7 @@
     if (user && auth.open) {   // signed in (here, or from the link opened in another tab): carry on
       auth.close();
       if (wantExport) { wantExport = false; $("slExport").click(); }
+      else if (wantBuy) { wantBuy = false; if (paid()) openPlans(); else $("slBuy_lifetime").click(); }
     }
   }
   if (sb) sb.auth.onAuthStateChange(() => { setTimeout(refresh, 0); });
@@ -153,29 +155,28 @@
   const plans = $("slPlans"), auth = $("slAuth");
   const planOf = () => paid() ? "pro" : "free";
   // a subscriber is never sent to a payment link again (that would start a second subscription): the Stripe portal instead
-  const subscribed = () => !OFFLINE && !!user && paid();
-  const plansOpen = () => !OFFLINE && !!(PAY_LINKS.month && PAY_LINKS.year);
-  function openPlans(uses) {   // uses: the Pro options of the video the person wants to export (the box then says what is missing)
-    const wall = !!(uses && uses.length), open = plansOpen(), sub = subscribed(), pro = paid();
-    $("slPlansTitle").textContent = wall ? "This video needs Pro" : pro ? "You are on Pro" : "Free and Pro";
-    $("slPlansLead").textContent = wall ? "You can try everything here. To export this video, the free plan is missing:"
-      : pro ? "Every theme and every crusher, videos up to 70 s, your own song, and no watermark."
-      : "The free plan exports Horseshoes videos up to " + FREE_MAX_S + " s. Pro exports everything, up to 70 s: long enough for TikTok's Creator Rewards, which only counts videos over 1 minute.";
-    if (wall && uses.some(u => /^A video longer/.test(u))) $("slPlansLead").textContent = "You can try everything here. Pro exports videos over 1 minute, the length TikTok's Creator Rewards counts. The free plan is missing:";
-    const ul = $("slUses"); ul.textContent = ""; ul.hidden = !wall;
-    if (wall) for (const u of uses) ul.append(el("li", { text: u }));
-    $("slMakeFree").hidden = !wall; $("slSignInPro").hidden = signedIn();
+  const subscribed = () => !OFFLINE && !!user && !!profile && profile.plan === "pro";
+  const plansOpen = () => !OFFLINE && !!PAY_LINKS.lifetime;
+  function openPlans(uses) {   // uses: true when the person tried to export (or, with FREE_EXPORT, the Pro options that video uses)
+    const wall = !!uses && (uses === true || uses.length > 0), open = plansOpen(), sub = subscribed(), pro = paid();
+    $("slPlansTitle").textContent = pro ? (sub ? "You are on Pro" : "You have lifetime access") : wall ? "Export your video" : "Lifetime access";
+    $("slPlansLead").textContent = pro ? "Every theme and every crusher, videos up to 70 s, your own song, no watermark, and every new theme."
+      : wall ? "You can try everything here for free. To export, get lifetime access: pay once, export as many videos as you like."
+      : "Try everything here for free. Pay once to export as many videos as you like, forever.";
+    const ul = $("slUses"); ul.textContent = ""; ul.hidden = !(wall && uses !== true);
+    if (wall && uses !== true) for (const u of uses) ul.append(el("li", { text: u }));
+    $("slMakeFree").hidden = !(FREE_EXPORT && wall); $("slSignInPro").hidden = signedIn();
     $("slPlanToggle").hidden = !OFFLINE;
     $("slAccount").hidden = !user; if (user) $("slAccountMail").textContent = user.email;
     for (const p of plans.querySelectorAll(".plan")) p.classList.toggle("mine", signedIn() && p.dataset.plan === planOf());
-    for (const k of ["year", "month"]) { const b = $("slBuy_" + k); b.hidden = !open || pro; b.disabled = false; }
+    { const b = $("slBuy_lifetime"); b.hidden = !open || pro; b.disabled = false; $("slConsentBox").hidden = b.hidden; $("slConsentErr").hidden = true; }
     $("slManage").hidden = !sub || !PORTAL_LINK;
     $("slManageMail").hidden = !sub || !!PORTAL_LINK;
     if (sub && !PORTAL_LINK) $("slManageMail").innerHTML = "To change or cancel your plan, write to " + contactHtml() + " from the email of your account.";
     $("slWait").hidden = open || pro;
-    track("plans_box", wall ? "wall: " + uses.join(" + ") : sub ? "subscriber" : "plans");
+    track("plans_box", wall ? "wall" + (uses === true ? "" : ": " + uses.join(" + ")) : sub ? "subscriber" : pro ? "lifetime" : "plans");
     history();
-    $("slPlansNote").textContent = pro ? "" : open ? "Tax included. Cancel anytime. Founding member? Enter your code on the payment page." : "Pro opens at launch.";
+    $("slPlansNote").textContent = pro ? "" : open ? "One payment, no subscription. Tax included. Founding member? Enter your code on the payment page." : "Lifetime access opens soon.";
     plans.showModal();
   }
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -203,12 +204,15 @@
   $("slMakeFree").addEventListener("click", () => { plans.close(); makeFree(); });
   $("slSignInProB").addEventListener("click", () => { plans.close(); openAuth(true); });
   $("slPlanToggle").addEventListener("click", () => { put(PKEY, paid() ? "free" : "paid"); paint(); plans.close(); });
-  for (const k of ["year", "month"]) $("slBuy_" + k).addEventListener("click", () => {
-    if (!user) { plans.close(); openAuth(false); return; }
-    if (subscribed()) { openPlans(); return; }   // the plan changed meanwhile (bought in another tab)
-    track("plan_click", k);
-    // the account id travels with the payment, so that the server knows which account becomes Pro
-    location.href = PAY_LINKS[k] + "?client_reference_id=" + encodeURIComponent(user.id) + "&prefilled_email=" + encodeURIComponent(user.email);
+  $("slBuy_lifetime").addEventListener("click", () => {
+    // EU law: access to digital content starts at once only with the buyer's express request, and their acknowledgement
+    // that the right of withdrawal ends with it (here: at the first export). Asked here, before the payment page.
+    if (!$("slConsent").checked) { $("slConsentErr").hidden = false; $("slConsent").focus(); return; }
+    if (!user) { plans.close(); wantBuy = true; openAuth(false); return; }   // the purchase belongs to an account: sign in first
+    if (paid()) { openPlans(); return; }   // bought meanwhile (in another tab)
+    track("plan_click", "lifetime");
+    // the account id travels with the payment, so that the server knows which account gets lifetime access
+    location.href = PAY_LINKS.lifetime + "?client_reference_id=" + encodeURIComponent(user.id) + "&prefilled_email=" + encodeURIComponent(user.email);
   });
   $("slManage").addEventListener("click", () => {   // the Stripe customer portal: change plan, cancel, invoices, card
     track("plan_click", "manage");
@@ -313,7 +317,8 @@
   const drawBefore = Renderer.prototype.draw;
   Renderer.prototype.draw = function (s) {
     const r = drawBefore.call(this, s);
-    if (!this.isInner) { if (handleText) badge(this.ctx, s.P, handleText, false); else if (!paid()) badge(this.ctx, s.P, "SATISFYING LABORATORY", true); }
+    // without lifetime access the preview always carries our watermark (a screen recording of it stays marked)
+    if (!this.isInner) { if (!paid() && !FREE_EXPORT) badge(this.ctx, s.P, "SATISFYING LABORATORY", true); else if (handleText) badge(this.ctx, s.P, handleText, false); else if (!paid()) badge(this.ctx, s.P, "SATISFYING LABORATORY", true); }
     return r;
   };
   function badge(g, P, label, logo) {
@@ -718,7 +723,8 @@
 
   /* ------------------------------------------------------------ building the menu and the panel of the chosen category */
   const tune = $("slTune"), hold = $("slHold"), nav = $("slNav");
-  const proTag = () => paid() ? null : el("b", { class: "protag", text: "Pro" });
+  const locked = () => FREE_EXPORT && !paid();   // the "Pro" marks of the panel: only with the old free plan (FREE_EXPORT)
+  const proTag = () => locked() ? el("b", { class: "protag", text: "Pro" }) : null;
   function borrow(id) { const e = $(id); if (e) e.classList.add("sl-b"); return e; }   // an engine control, shown in our panel
   function giveBack() { for (const e of [...tune.querySelectorAll(".sl-b")]) hold.append(e); tune.textContent = ""; }
   // the engine redraws its 14 text-style previews after every change of theme, palette or colour (5 to 12 ms on a
@@ -726,7 +732,7 @@
   { const base = window.renderTextStyles;
     window.renderTextStyles = function () {
       const box = $("tstyles"); if (!box || !tune.contains(box)) return;
-      const r = base(), free = paid();
+      const r = base(), free = !locked();
       [...box.children].forEach((b, i) => b.classList.toggle("pro", !free && !!TEXT_STYLES[i] && !FREE_STYLES.includes(TEXT_STYLES[i].id)));
       return r;
     };
@@ -745,7 +751,7 @@
     PRESETS.forEach((p, i) => {
       const b = el("button", { type: "button", "aria-pressed": "false", style: `--c1:${p.ring};--c2:${p.spoke};--c0:${p.bg}` }, el("i"), PAL_NAMES[i] || p.name);
       b.addEventListener("click", () => { touchedColours = true; document.querySelectorAll("#presets button")[i].click(); markPals(); syncMirrors(); accent(); redrawThumbs(); linePreviews(); ballPreviews(); });
-      if (!paid() && i >= FREE_PALS) b.classList.add("pro");
+      if (locked() && i >= FREE_PALS) b.classList.add("pro");
       box.append(b);
     });
     return box;
@@ -873,7 +879,7 @@
       for (const th of THEMES) {
         const b = el("button", { type: "button", "aria-pressed": themeOf(cur) === th }, el("img", { src: th.img, alt: "" }), el("span", null, el("b", { text: th.name }), el("small", { text: th.sub })));
         b.addEventListener("click", () => { if (!busy && themeOf(cur) !== th) choose(th.variants.find(k => FREE_KINDS.includes(k)) || th.variants[0], true); });
-        if (!paid() && !th.variants.some(k => FREE_KINDS.includes(k))) b.classList.add("pro");
+        if (locked() && !th.variants.some(k => FREE_KINDS.includes(k))) b.classList.add("pro");
         box.append(b);
       }
       return box;
@@ -927,7 +933,7 @@
         const cv = el("canvas", { width: 200, height: 200 }); cv.dataset.k = k;
         const b = el("button", { type: "button", "aria-pressed": k === cur, title: VARIANTS[k].name, "aria-label": VARIANTS[k].name }, cv);
         b.addEventListener("click", () => { if (busy || k === cur) return; choose(k, true); });
-        if (!paid() && !FREE_KINDS.includes(k)) b.classList.add("pro");
+        if (locked() && !FREE_KINDS.includes(k)) b.classList.add("pro");
         box.append(b);
       }
       redrawThumbs();
@@ -1226,7 +1232,7 @@
     return true;
   }
   function tmPanel() {
-    const btn = (kind, v, title, sub) => { const b = el("button", { type: "button", "data-tm": kind + ":" + v, "aria-pressed": "false" }, sub != null ? el("b", { text: title }) : title, sub != null ? el("small", { text: sub }) : null); b.addEventListener("click", () => tmPick2(kind, v)); if (kind === "band" && v !== "short" && !paid()) b.classList.add("pro"); return b; };
+    const btn = (kind, v, title, sub) => { const b = el("button", { type: "button", "data-tm": kind + ":" + v, "aria-pressed": "false" }, sub != null ? el("b", { text: title }) : title, sub != null ? el("small", { text: sub }) : null); b.addEventListener("click", () => tmPick2(kind, v)); if (kind === "band" && v !== "short" && locked()) b.classList.add("pro"); return b; };
     const seg = (kind, label, list, cls) => el("div", { class: "field" }, label, el("div", { class: cls, role: "group", "aria-label": label }, ...list));
     const box = el("div", { id: "slTiming", class: "tm" },
       seg("band", "Video length", TM_BANDS.map(b => btn("band", b[0], b[1])), "seg"),
@@ -1327,7 +1333,8 @@
   function planHint() {   // the line under the export button, and the word on the button
     if (thanking) return;
     let t, label = "Export video";
-    if (paid()) t = handleText ? "Pro: your @name on the video, no watermark." : "Pro: no watermark on your videos.";
+    if (paid()) t = handleText ? "Your @name on the video, no watermark." : "No watermark on your videos.";
+    else if (!FREE_EXPORT) t = "Try everything for free. Exporting needs lifetime access: " + PRICE + " once, no subscription.";
     else {
       const u = proUses();
       if (u.length) { label = "Export with Pro"; t = "Pro in this video: " + u.join(" · ") + ". Watch it here as much as you like; exporting it needs Pro."; }
@@ -1488,6 +1495,7 @@
     if (blocker()) { setErr(blocker()); return; }
     if (!canExport) { notice(true); $("slNotice").scrollIntoView({ block: "nearest" }); return; }
     // the wall comes before the sign-in: the person learns at once what the video needs (a subscriber signs in from the box)
+    if (!paid() && !FREE_EXPORT) { track("pay_wall", cur); openPlans(true); return; }
     if (!paid()) { const u = proUses(); if (u.length) { track("pro_wall", u.join(" + ")); openPlans(u); return; } }
     if (!signedIn()) { openAuth(true); return; }
     starting = true;
@@ -1650,7 +1658,7 @@
   paint(); refresh();
   if (/[?&]paid=1/.test(location.search)) {   // back from the payment page: the server needs a few seconds to add the credits
     window.history.replaceState(null, "", location.pathname);   // window.history: "history" alone is the function of the account box, above
-    thanking = true; $("slWm").textContent = "Thank you! Pro is being activated…";
+    thanking = true; $("slWm").textContent = "Thank you! Your lifetime access is being activated…";
     let n = 0; const t = setInterval(async () => { await refresh(); if (paid() || ++n > 10) { clearInterval(t); thanking = false; planHint(); } }, 2500);
   }
   // The Atelier has a "simple mode", on by default, in which it replaces most of the Music settings by fixed values
