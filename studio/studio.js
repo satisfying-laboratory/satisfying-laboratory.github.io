@@ -1363,7 +1363,7 @@
     if (thanking) return;
     let t, label = "Export video";
     if (paid()) t = handleText ? "Your @name on the video, no watermark." : "No watermark on your videos.";
-    else if (!FREE_EXPORT) { const cd = launchLeft(); t = cd ? "Launch offer: lifetime access " + PRICE + " once, then " + PRICE_LATER + ". Ends in <span class=\"wm-cd\">" + cd + "</span>." : "Try everything for free. Exporting needs lifetime access: " + PRICE + " once, no subscription."; }
+    else if (!FREE_EXPORT) t = "Try everything for free. Exporting needs lifetime access: " + PRICE + " once, no subscription.";   // the countdown is in the header pill
     else {
       const u = proUses();
       if (u.length) { label = "Export with Pro"; t = "Pro in this video: " + u.join(" · ") + ". Watch it here as much as you like; exporting it needs Pro."; }
