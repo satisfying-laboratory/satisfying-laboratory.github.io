@@ -233,7 +233,14 @@
     if (PORTAL_LINK) location.href = PORTAL_LINK + (user && user.email ? "?prefilled_email=" + encodeURIComponent(user.email) : "");
   });
   $("slSignOut").addEventListener("click", async () => { plans.close(); try { await sb.auth.signOut(); } catch {} });
-  for (const d of [plans, auth, $("slResult")]) d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  // A tap on the dark area around a box closes it, but only when the press STARTED there too: selecting text in the box
+  // (or in the email field) and letting go outside of it must not close the box. Outside = beyond the box's own edges.
+  const outside = (d, e) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+  for (const d of [plans, auth, $("slResult")]) {
+    let downOut = false;
+    d.addEventListener("pointerdown", e => { downOut = e.target === d && outside(d, e); });
+    d.addEventListener("click", e => { if (downOut && e.target === d && outside(d, e)) d.close(); downOut = false; });
+  }
   $("slResult").addEventListener("close", () => $("slVideo").pause());
 
   /* sign in: the email, then the code received by email (the person never leaves the page, which matters inside the TikTok browser) */
