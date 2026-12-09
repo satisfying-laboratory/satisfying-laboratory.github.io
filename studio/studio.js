@@ -343,13 +343,28 @@
   /* ------------------------------------------------------------ under the ring (preview and export): our watermark on the
      free plan, or the person's own @name instead (a Pro option, typed in the Text step). Pro without a name: nothing. */
   let handleText = get(HKEY, "").trim().slice(0, 30);
+  // the promo line (asked 2026-12-09): a small « Made with satisfyinglaboratory.com · Try it for free · Link in bio » under
+  // the ring, on or off (Text step), kept in this browser. Free for everyone: it advertises the site on every video.
+  let promoOn = get("sl-promo", "") === "1";
   const drawBefore = Renderer.prototype.draw;
   Renderer.prototype.draw = function (s) {
     const r = drawBefore.call(this, s);
     // without lifetime access the preview always carries our watermark (a screen recording of it stays marked)
-    if (!this.isInner) { if (!paid() && !FREE_EXPORT) badge(this.ctx, s.P, "SATISFYING LABORATORY", true); else if (handleText) badge(this.ctx, s.P, handleText, false); else if (!paid()) badge(this.ctx, s.P, "SATISFYING LABORATORY", true); }
+    if (!this.isInner) {
+      let b = true;
+      if (!paid() && !FREE_EXPORT) badge(this.ctx, s.P, "SATISFYING LABORATORY", true); else if (handleText) badge(this.ctx, s.P, handleText, false); else if (!paid()) badge(this.ctx, s.P, "SATISFYING LABORATORY", true); else b = false;
+      if (promoOn) promo(this.ctx, s.P, b);
+    }
     return r;
   };
+  function promo(g, P, under) {   // two small lines, under the badge if there is one
+    const y0 = ((P.textBot || "").trim() ? 1668 : 1436) + (under ? 66 : 0);
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-over"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.shadowColor = "rgba(0,0,0,0.85)"; g.shadowBlur = 8; g.fillStyle = "#fff"; g.globalAlpha = 0.95;
+    g.font = '800 30px "Montserrat", "Arial Black", sans-serif'; g.fillText("Made with satisfyinglaboratory.com", W / 2, y0);
+    g.globalAlpha = 0.85; g.font = '700 25px "Montserrat", "Arial", sans-serif'; g.fillText("Try it for free · Link in bio", W / 2, y0 + 38);
+    g.restore();
+  }
   function badge(g, P, label, logo) {
     const y = (P.textBot || "").trim() ? 1668 : 1436;   // right under the ring, or under the bottom text
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-over"; g.shadowBlur = 0;
@@ -413,7 +428,7 @@
   const TEXT = cat("text", "Text", "A hook above the ring, a call to comment below it.", [
     { t: "text", id: "textTop", label: "Text above the ring", ph: "e.g. How long will the white ball survive?" },
     { t: "text", id: "textBot", label: "Text below the ring", ph: "e.g. Comment the second it pops" },
-    { t: "ideas" }, { t: "styles" }, { t: "handle" }, A(C("textUpper", "ALL CAPS")),
+    { t: "ideas" }, { t: "styles" }, { t: "handle" }, { t: "promo" }, A(C("textUpper", "ALL CAPS")),
     A(S("textColors", "Text colours", [["split", "Top: ring colour · Bottom: accent"], ["ring", "Both: ring colour"], ["accent", "Both: accent colour"]])),
     A(R("textSizeTop", "Top text: size")), A(R("textPosTop", "Top text: height in the video")), A(R("textSizeBot", "Bottom text: size")), A(R("textPosBot", "Bottom text: height in the video"))]);
   const crusher = (...items) => cat("crusher", "Crusher", "What crushes the balls and its colours. Its speed is set in the last step, Timing.", [{ t: "mechs" }, PALETTES, ...items]);
@@ -443,6 +458,11 @@
     wiper: { name: "Wiper", tool: "crush", preset: 1, defaults: { ...CRUSH, seed: 2, firstMin: 11.5, mech: "wiper", wPeriod: 3.1, wWall: 50, wLen: 0.92, wWide: 0.17, wColors: "pair", wVol: 0.5 },
       cats: crushCats([R("wPeriod", "Time for one sweep there and back"), R("wLen", "Blade length"), A(R("wWall", "Bowl opening")), A(R("wWide", "Blade tip width")),
         A(S("wColors", "New balls", [["pair", "Same colour for all the balls of one crush"], ["random", "Random colour"], ["parent", "Colour of the crushed ball"]]))], [R("wVol", "Blade volume")]) },
+    // the Atelier's « crochets » (2026-12-09): two hooks on a gear in the middle, turning in opposite directions like
+    // scissors. They close into one ring, then cross: whatever is caught between them is crushed against the gear
+    hooks: { name: "Hooks", tool: "crush", preset: 10, defaults: { ...CRUSH, mech: "hooks", perPop: 4, hSpeed: 55, hSize: 0.3, hSpan: 185, hThick: 1, hDrift: 9, hColors: "pair" },
+      cats: crushCats([R("hSize", "Hook size"), R("hSpeed", "Hook speed"), A(R("hSpan", "Hook length")), A(R("hThick", "Thickness")), A(R("hDrift", "Slow turn of the pair")),
+        A(S("hColors", "New balls", [["pair", "Same colour for all the balls of one crush"], ["parent", "Colour of the crushed ball"], ["random", "Random colour"]]))], []) },
     // the Atelier's « bras rotatif »: fixed spokes from the centre, and a metal arm turning around it that pins the balls against them
     arms: { name: "Spinning arm", tool: "crush", preset: 9, defaults: { ...CRUSH, mech: "rotor", rSpeed: 110, rSpokes: 5, rSpokeLen: 0.78, rArms: 1, rDir: 1, rColors: "pair" },
       cats: crushCats([R("rSpokes", "Number of spokes"), R("rSpokeLen", "Spoke length"), A(R("rSpeed", "Arm speed")),
@@ -468,11 +488,20 @@
         TEXT,
         cat("sound", "Sound", "Every bounce plays the next note of a scale.", [{ t: "own", id: "bnScale", label: "Scale" }, R("bnVol", "Note volume")])] },
   };
+  // Spiral (spiral.js): local only while it is being made (2026-12-09): it exists only with ?local=1 on this computer
+  if (TEST) VARIANTS.spiral = { name: "Spiral", tool: "spiral", defaults: { bgColor: "#04030a", ringColor: "#36e2ff", palette: "neon" },   // the colours of the references: black, cyan track, purple and pink teeth
+    cats: [THEME,
+      cat("ball", "Game", "Ball after ball dies on the spikes of the ring, closer and closer to the opening. Only one gets out, at the very end: the ring falls to dust, and the ball races down the spiral, faster and faster, breaking every tooth, into the sun, which bursts into balls. The video ends right there.",
+        [{ t: "seg", id: "spLen", label: "Video length", options: [["30", "30 s"], ["45", "45 s"], ["60", "1 min"], ["75", "1 min 15"]] }, K("spBallCol", "Ball colour"), C("spCount", "Ball counter")]),
+      cat("arena", "Arena", "The track, its teeth and what is behind them. The spikes of the ring are always a rainbow; the teeth take three colours of the palette.", [PALETTES, K("ringColor", "Track colour"), K("bgColor", "Background colour")]),
+      TEXT,
+      cat("sound", "Sound", "Every bounce plays the next note of a well-known tune (public domain, played by the Studio: free to use). The spikes make a dull thud, the plates of the final run a scale going up.", [{ t: "own", id: "spMelody", label: "Melody" }, R("spVol", "Volume")])] };
   const THEMES = [
-    { k: "crusher", name: "Crusher", sub: "Balls multiply until the ring is full", img: "img/crusher.svg", variants: ["paddles", "horseshoes", "jaws", "wiper", "arms"] },
+    { k: "crusher", name: "Crusher", sub: "Balls multiply until the ring is full", img: "img/crusher.svg", variants: ["paddles", "horseshoes", "jaws", "wiper", "arms", "hooks"] },
     { k: "music", name: "Music", sub: "Your song opens up as the layers break", img: "img/music.svg", variants: ["layers"] },
     { k: "bounce", name: "Bounce", sub: "Every bounce: a bigger ball and a new note", img: "img/bounce.svg", variants: ["grow"] },
   ];
+  if (TEST) THEMES.push({ k: "spiral", name: "Spiral", sub: "Break every plate of the spiral (local test)", img: "img/spiral.svg", variants: ["spiral"] });
   const themeOf = key => THEMES.find(t => t.variants.includes(key));
   let cur = "horseshoes", curCat = "theme", booted = false, touchedColours = false;
   const moreOpen = {}, segState = {};
@@ -618,6 +647,10 @@
       ["How big can it get? 🤯", "Comment your guess 👇"],
       ["It never stops growing 📈", "Until the end 👀"],
       ["Sound on and watch 🎧", "Thank me later 😌"]]};
+  TEXT_IDEAS.spiral = [
+    ["How many balls to break every plate? 🤔", "Comment your guess 👇"], ["Watch until the last plate 😳", "Worth it ✨"],
+    ["The spikes take most of them 💀", "Count the survivors 👇"], ["Every ball gets a little further 📈", "Wait for the end 👀"],
+    ["Guess the final number 🎯", "Closest guess gets pinned 📌"], ["This spiral is so satisfying 😌", "Rate it from 1 to 10 👇"]];
   // emojis offered under every text field (a computer has no emoji keyboard): the first ones are shown, the rest behind "+"
   const EMOJIS = "😳 🔥 💥 👀 👇 😮 🤯 😍 ⏳ 🔊 🎵 ✨ 😱 😂 🥹 😌 😮‍💨 🫣 🤔 😬 🤞 🙏 💀 🫠 😤 🥳 🤍 💜 💙 💚 ❤️ 🖤 ⚪ 🌈 🫧 🌀 🎯 🎧 🎶 🎹 🎤 📢 ⏱️ ⏰ 📈 📌 🔁 🏆 ✅ ❌ ⚠️ 💯 🔢 💬 📲 🏷️ 👋 👏 💪 🧘 🌙 ⭐ ⚡ 🍀 🍬 🎉".split(" ");
   // "Other ideas" deals from a shuffled deck: no text comes back before the whole list of the theme has been shown
@@ -845,6 +878,11 @@
       inp.addEventListener("input", () => { handleText = inp.value.trim().slice(0, 30); put(HKEY, handleText); planHint(); if (!playing) renderer.draw(sim); });
       return el("label", { class: "field" }, el("span", null, "Your @name on the video ", proTag()), el("span", { class: "sl-hint", text: "Shown under the ring, instead of our watermark." }), inp);
     }
+    if (it.t === "promo") {   // the promo line under the ring, on or off
+      const cb = el("input", { type: "checkbox" }); cb.checked = promoOn;
+      cb.addEventListener("change", () => { promoOn = cb.checked; put("sl-promo", promoOn ? "1" : ""); if (!playing) renderer.draw(sim); });
+      return el("div", { class: "line" }, el("label", null, cb, "Promo line: “Made with satisfyinglaboratory.com · Try it for free · Link in bio”"));
+    }
     if (it.t === "bgfx") {   // the animated background: off, random (another one for every video), or one picked in the list
       const B = BGFX, name = id => BG_NAMES[id] || id || "…";
       const press = (box, v) => box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === String(v)));
@@ -1058,6 +1096,7 @@
     const set = { ...m.set, ...(texts || {}) };
     if (keepColours) for (const k of COLOUR_KEYS) delete set[k];
     applySettings(set);
+    for (const k in set) if (/^sp[A-Z]/.test(k) && $(k)) { $(k).dispatchEvent(new Event("input", { bubbles: true })); $(k).dispatchEvent(new Event("change", { bubbles: true })); }   // Spiral too
     for (const k in set) if (/^bn/.test(k) && $(k)) $(k).dispatchEvent(new Event(k === "bnStrings" || k === "bnCount" || k === "bnScale" ? "change" : "input", { bubbles: true }));   // Bounce keeps its own settings
     if (m.arena) { SLArena.set("style", m.arena.style); if (m.arena.size) setv("slSize", m.arena.size); }
     if (m.ball && BALL_TYPES.some(b => b[0] === m.ball) && m.ball !== ballType) setBallType(m.ball);
@@ -1089,13 +1128,14 @@
   function choose(key, fresh) {
     const v = VARIANTS[key], family = booted && VARIANTS[cur].tool === "crush" && v.tool === "crush"; cur = key; put(VKEY, key);
     setErr(blocker());
-    SLBounce.enable(v.tool === "bounce");
+    SLBounce.enable(v.tool === "bounce"); SLSpiral.enable(v.tool === "spiral");
     setTool(v.tool === "layers" ? "layers" : "crush");
     if (fresh) {
       // texts typed by the user are kept from one theme to the other; so are the colours, between two crushers
       const texts = booted ? { textTop: $("textTop").value, textBot: $("textBot").value } : { textTop: "", textBot: "" };
       applySettings({ ...texts, ...v.defaults });
       if (v.tool === "bounce") SLBounce.reset();
+      if (v.tool === "spiral") SLSpiral.reset();
       if (!(family && touchedColours)) { touchedColours = false; if (v.preset != null) document.querySelectorAll("#presets button")[v.preset].click(); }
       if (v.lyPreset) { setv("lyPreset", v.lyPreset); segState.lyPreset = v.lyPreset; }
       const mine = myDefaults()[key];   // the person's own defaults for this kind of video
@@ -1123,8 +1163,8 @@
   const TM_BANDS = [["short", "20–40 s", 20, 40], ["mid", "40–60 s", 40, 60], ["long", "60–70 s", 60, 70]];
   const TM_ZONES = [["early", "Early", 0.15, 0.3], ["mid", "Middle", 0.35, 0.5], ["late", "Late", 0.55, 0.7]];
   const TM_PACES = [["normal", "Normal", 1], ["fast", "Fast", 1.4], ["turbo", "Turbo", 2]];
-  const TM_PACE0 = { paddles: "fast", horseshoes: "fast", jaws: "fast", wiper: "normal", arms: "fast" };   // horseshoes and paddles look dull when slow; the wiper less so
-  const TM_F5 = { paddles: 28, horseshoes: 25, jaws: 28, wiper: 22, arms: 18 };   // seconds of the engine's clock to fill the ring after the first pop, 5 new balls per pop (measured)
+  const TM_PACE0 = { paddles: "fast", horseshoes: "fast", jaws: "fast", wiper: "normal", arms: "fast", hooks: "fast" };   // horseshoes and paddles look dull when slow; the wiper less so
+  const TM_F5 = { paddles: 28, horseshoes: 25, jaws: 28, wiper: 22, arms: 18, hooks: 28 };   // seconds of the engine's clock to fill the ring after the first pop, 5 new balls per pop (measured)
   const TM_FIELDS = ["spd0", "spd1", "spdRamp", "spdCurve", "firstMin", "firstWin", "perPop", "maxDur", "fMaxDur"];   // what the Timing sets
   const TM_SPD_MAX = 2.5;   // the end speed (twice the start) stays within the engine's 5
   const tm = (() => { try { return JSON.parse(get("sl-timing", "null")) || {}; } catch { return {}; } })();
@@ -1600,8 +1640,8 @@
     if (OFFLINE || !sb) return;
     try { Promise.resolve(sb.rpc("log_export", { theme: cur })).catch(() => {}); } catch {}
   }
-  const TAGS = { crusher: "#satisfying #oddlysatisfying #physics #asmr #fyp", music: "#satisfying #music #beatdrop #oddlysatisfying #fyp", bounce: "#satisfying #bouncingball #oddlysatisfying #asmr #fyp" };
-  const HOOKS = { crusher: "Wait for it… 😳", music: "Turn the sound on 🔊", bounce: "Watch it grow until the end 🎵" };
+  const TAGS = { crusher: "#satisfying #oddlysatisfying #physics #asmr #fyp", music: "#satisfying #music #beatdrop #oddlysatisfying #fyp", bounce: "#satisfying #bouncingball #oddlysatisfying #asmr #fyp", spiral: "#satisfying #oddlysatisfying #ballgame #asmr #fyp" };
+  const HOOKS = { crusher: "Wait for it… 😳", music: "Turn the sound on 🔊", bounce: "Watch it grow until the end 🎵", spiral: "How many balls to break them all? 😳" };
   function resultExtras() {   // a caption to paste, and for the free plan a quiet word about the watermark
     const th = themeOf(cur).k;
     $("slLeft").textContent = "";
@@ -1720,7 +1760,7 @@
   if (get("sl-music-end1", "") !== "1") { if (+$("lyTail").value === 0) setv("lyTail", 1); if (!$("lyEndText").value.trim()) setv("lyEndText", "ESCAPED!"); put("sl-music-end1", "1"); }
   if (get("sl-stay30", "") !== "1") { if (+$("maxDur").value === 120) setv("maxDur", 30); put("sl-stay30", "1"); }
   const v0 = VARIANTS[saved];
-  // a link from the home page can ask for one kind of video: studio/?make=jaws (a kind: paddles, horseshoes, jaws, wiper,
+  // a link from the home page can ask for one kind of video: studio/?make=jaws (a kind: paddles, horseshoes, jaws, wiper, hooks,
   // arms, layers, grow) or studio/?make=music (a theme: its first kind). Anything else is ignored. The address is then
   // cleaned, so that reloading the page does not start that kind from its defaults again.
   let asked = "";
