@@ -139,13 +139,12 @@ html.launched .pre,html:not(.launched) .post{display:none!important}
 .gen-more span{font-size:12px;color:var(--mute)}
 
 /* launched hero: our numbers in big, and a phone playing our real posts */
-.bignums{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px;max-width:460px;width:100%;margin:0 auto 4px;text-decoration:none}
+.bignums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:460px;width:100%;margin:0 auto 4px;text-decoration:none}
 .bignums span{display:block;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:16px;padding:12px 8px 11px;text-align:center}
-.bignums b{display:block;font-weight:800;font-size:clamp(28px,9.2vw,52px);line-height:1;color:var(--gold);text-shadow:0 0 22px color-mix(in srgb,var(--gold) 40%,transparent)}
+.bignums b{display:block;font-weight:800;font-size:clamp(28px,9.2vw,44px);line-height:1;color:var(--gold);text-shadow:0 0 22px color-mix(in srgb,var(--gold) 40%,transparent)}
 .bignums i{display:block;font-style:normal;font-size:clamp(10px,2.9vw,12px);font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text);margin-top:6px}
 .bignums .money{border-color:color-mix(in srgb,var(--green) 60%,transparent)}
-.bignums b small{font-size:.45em;letter-spacing:0;margin-left:1px}
-.bignums .money b{white-space:nowrap;font-size:clamp(24px,7.6vw,48px);color:var(--green);text-shadow:0 0 22px color-mix(in srgb,var(--green) 45%,transparent)}
+.bignums .money b{white-space:nowrap;color:var(--green);text-shadow:0 0 22px color-mix(in srgb,var(--green) 45%,transparent)}
 .fan{display:grid;justify-items:center;gap:10px;width:100%}
 .fan-stage{position:relative;width:100%;max-width:440px;height:calc(var(--pw) * 16 / 9 + 74px);--pw:min(50vw,236px)}
 .ph{position:absolute;left:50%;top:14px;width:var(--pw);aspect-ratio:9/16;margin-left:calc(var(--pw) / -2);border-radius:26px;overflow:hidden;background:#000;color:#fff;text-decoration:none;
@@ -299,7 +298,7 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb
     <a class="proof pre" href="#proof"><b>15M+ views</b> on TikTok in 7 days</a>
     <a class="bignums post" href="#earn" aria-label="Our own TikTok results: 15 million views in 7 days, and over 3,000 euros a month at our best pace">
       <span><b>15M+</b><i>views in 7 days</i></span>
-      <span class="money"><b>€3,000+<small>/mo*</small></b><i>pace</i></span>
+      <span class="money"><b>€3,000+</b><i>per month pace*</i></span>
     </a>
     <h1>Make videos like this. <em>In a few clicks.</em></h1>
     <p class="sub">Pick a theme, tune it, export a ready-to-post MP4 for TikTok, Reels &amp; Shorts. No editing. No code.</p>
@@ -335,7 +334,7 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb
         <button type="button" aria-pressed="false" aria-label="Black hole, 53.60 euros"></button>
       </div>
       <a class="ph-real" id="phReal" href="https://www.tiktok.com/@satisfyinglaboratory1/video/7715839206525914407" target="_blank" rel="noopener">See the real post on TikTok ↗</a>
-      <p class="foot">*Pace on our best days: €300+ from TikTok's Creator Rewards in 2 days, €3,000+ a month at that rate. Not every day is that good: it takes regular posting and is not guaranteed, and most accounts earn less.</p>
+      <p class="foot">*Our best 2 days (€300+) over a month. Not guaranteed.</p>
     </div>
 
     <div class="go post">
@@ -691,7 +690,7 @@ document.querySelectorAll('.sw button').forEach(function (b) {
   });
 });
 
-/* launched hero: the cards turn every 6 s; a side card comes to the front when tapped, the front card opens the studio */
+/* launched hero: the cards turn every 3 s; a side card comes to the front when tapped, the front card opens the studio */
 if (LAUNCHED) (function () {
   var cards = [].slice.call(document.querySelectorAll('#fan .ph')), dots = document.querySelectorAll('#fan .ph-dots button'), cur = 0, touched = false;
   function show(n) {
@@ -711,7 +710,7 @@ if (LAUNCHED) (function () {
   cards.forEach(function (c, k) { c.addEventListener('click', function (e) { if (k !== cur) { e.preventDefault(); touched = true; show(k); } }); });
   dots.forEach(function (d, k) { d.addEventListener('click', function () { touched = true; show(k); }); });
   show(0);
-  setInterval(function () { if (!touched && !document.hidden) show(cur + 1); }, 6000);
+  setInterval(function () { if (!touched && !document.hidden) show(cur + 1); }, 3000);
   /* on a phone: a bar at the bottom of the screen whenever the big button is out of sight (above or below) */
   var stick = document.getElementById('stick'), go = document.getElementById('goStudio');
   function place() { var r = go.getBoundingClientRect(); stick.classList.toggle('on', r.bottom < 0 || r.top > innerHeight - 20); }
