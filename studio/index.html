@@ -11,11 +11,12 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%2307030a'/%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='%23ff2d6f' stroke-width='3'/%3E%3Ccircle cx='35' cy='24' r='4.5' fill='%23ffd23f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts.css?v=79937f3f">
-<link rel="stylesheet" href="studio.css?v=80060f90">
+<link rel="stylesheet" href="studio.css?v=fb122388">
 </head>
 <body>
 <header class="top">
   <a class="logo" href="../"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring" cx="24" cy="24" r="20"/><circle class="ball" cx="31" cy="20" r="4"/></svg><span>Satisfying Laboratory</span><em>Studio</em></a>
+  <button type="button" class="sl-offer" id="slOffer" hidden><b>Launch offer</b><span class="o-price">Lifetime $29.99</span><span class="o-cd" id="slOfferCd"></span></button>
   <button type="button" class="credits" id="slCredits" aria-label="Your plan and your account"><i></i><b id="slCreditsN"></b><span id="slCreditsL">Free plan</span></button>
 </header>
 <div class="app">
@@ -1257,6 +1258,7 @@ void main() {
   <form method="dialog"><button class="x" aria-label="Close">×</button></form>
   <h3 id="slPlansTitle">Lifetime access</h3>
   <p class="sl-hint" id="slPlansLead"></p>
+  <div class="sl-proof" id="slProof"><span><b>15M+</b>views in 7 days</span><span><b>€520+</b>earned by 3 of our videos*</span></div>
   <ul class="sl-uses" id="slUses" hidden></ul>
   <div class="plans one">
     <div class="plan hot" data-plan="pro"><h4>Lifetime access</h4><p class="price">$29.99<small> once</small></p><p class="later">Launch offer until 31 December · then $39.99</p><p class="sl-cd" id="slCdBox">Ends in <b id="slCd"></b></p><p><b>Unlimited videos</b>, up to 70 s<br><b>Every theme and crusher</b>, 21 palettes<br>Animated backgrounds, your own song<br>No watermark, or your @name<br><b>New themes and updates, regularly</b></p></div>
@@ -1270,6 +1272,7 @@ void main() {
   <button type="button" id="slManage" class="sl-btn gold wide" hidden>Manage or cancel my subscription</button>
   <p class="sl-hint" id="slManageMail" hidden></p>
   <p class="sl-hint" id="slPlansNote"></p>
+  <p class="sl-hint sl-proofnote" id="slProofNote">*Our own TikTok account, with videos made in this studio. Views and rewards as shown by TikTok. Not guaranteed: every account is different.</p>
   <button type="button" id="slPlanToggle" class="sl-btn wide" hidden></button>
   <p class="sl-hint" id="slAccount" hidden>Signed in as <b id="slAccountMail"></b> · <button type="button" id="slSignOut" class="linkish">Sign out</button></p>
   <details class="sl-acc" id="slHistoryBox" hidden><summary>Your exports</summary><ol id="slHistory"></ol></details>
@@ -1312,6 +1315,6 @@ void main() {
 <script src="bounce.js?v=5cd7d9d6"></script>
 <script src="music.js?v=259bf965"></script>
 <script src="smooth.js?v=5e50522c"></script>
-<script src="studio.js?v=7023c7db"></script>
+<script src="studio.js?v=42d08eab"></script>
 </body>
 </html>

@@ -388,3 +388,26 @@ body.sl-bigview .sl-bigbtn{display:grid;width:42px;height:42px;right:8px;top:8px
 .sl-cerr{color:#ff8a8a;font-size:12px;margin:-4px 0 8px}
 .sl-cd{margin:8px 0 2px!important;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
 .sl-cd b{font-size:16px;color:var(--gold)!important;font-variant-numeric:tabular-nums;margin-left:6px;letter-spacing:0}
+
+/* MARKETING (free accounts): the launch offer in the header, a word on the preview, proof in the buy box */
+.sl-offer{display:flex;align-items:center;gap:8px;min-width:0;height:36px;margin-left:auto;padding:0 14px;border:0;border-radius:99px;cursor:pointer;
+ background:linear-gradient(90deg,var(--accent),#ff8a3d,var(--gold));color:#1a0610;font:800 11.5px "Mont",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;box-shadow:0 0 18px color-mix(in srgb,#ff8a3d 45%,transparent)}
+.sl-offer[hidden]{display:none}
+.sl-offer .o-cd{font-variant-numeric:tabular-nums;opacity:.85}
+@media (max-width:700px){.sl-offer{height:32px;padding:0 11px;font-size:10px;gap:6px}.sl-offer b{display:none}}
+@media (max-width:560px){body:has(.sl-offer:not([hidden])) .top .logo span,body:has(.sl-offer:not([hidden])) .top .logo em{display:none}}
+@media (max-width:340px){.sl-offer .o-cd{display:none}}
+.sl-nudge{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;display:grid;gap:8px;padding:12px 12px 12px 14px;border-radius:14px;background:rgba(14,9,18,.92);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);box-shadow:0 10px 30px rgba(0,0,0,.6);cursor:default;animation:nudgeIn .35s cubic-bezier(.2,.9,.3,1.2)}
+.sl-nudge[hidden]{display:none}
+.sl-nudge p{margin:0;font-size:12.5px;line-height:1.4;padding-right:18px}
+.sl-nudge p b{color:var(--gold)}
+.sl-nudge .sl-btn{width:100%}
+.sl-nudge .nx{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--mute);font-size:18px;line-height:1;cursor:pointer;padding:4px}
+@keyframes nudgeIn{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.sl-proof{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+.sl-proof span{display:grid;text-align:center;padding:8px 6px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.sl-proof b{font-size:20px;color:var(--gold);letter-spacing:0;line-height:1.1}
+.sl-proof span:last-child b{color:#2ee86f}
+.sl-proofnote{font-size:10.5px!important;opacity:.75}
+#slWm .wm-cd{color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums}
+.sl-nudge.in-foot{position:relative;left:auto;right:auto;bottom:auto;margin:0 0 8px}

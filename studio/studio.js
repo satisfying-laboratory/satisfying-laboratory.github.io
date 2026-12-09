@@ -184,6 +184,7 @@
     $("slWait").hidden = open || pro;
     track("plans_box", wall ? "wall" + (uses === true ? "" : ": " + uses.join(" + ")) : sub ? "subscriber" : pro ? "lifetime" : "plans");
     history();
+    $("slProof").hidden = $("slProofNote").hidden = pro;
     launchTick(); clearInterval(launchTimer); if (!pro) launchTimer = setInterval(() => { if (!plans.open) clearInterval(launchTimer); else launchTick(); }, 1000);
     $("slPlansNote").textContent = pro ? "" : open ? "One payment, no subscription. Tax included. Founding member? Enter your code on the payment page." : "Lifetime access opens soon.";
     plans.showModal();
@@ -215,6 +216,13 @@
     if (NOSB) { setErr(NOSB_MSG); $("slErr").scrollIntoView({ block: "nearest" }); return; }
     if (signedIn()) openPlans(); else openAuth(false);
   });
+  // the launch offer in the header: free accounts only, until the offer ends; it opens the buy box
+  $("slOffer").addEventListener("click", () => { track("offer_pill"); if (NOSB) return; openPlans(); });
+  function offerTick() {
+    const t = !paid() && launchLeft(); $("slOffer").hidden = !t;
+    if (t) $("slOfferCd").textContent = t.replace(/ \d+m \d+s$/, "") + " left";   // days and hours: it fits on a phone
+  }
+  offerTick(); setInterval(offerTick, 1000);
   $("slMakeFree").addEventListener("click", () => { plans.close(); makeFree(); });
   $("slSignInProB").addEventListener("click", () => { plans.close(); openAuth(true); });
   $("slPlanToggle").addEventListener("click", () => { put(PKEY, paid() ? "free" : "paid"); paint(); plans.close(); });
@@ -1355,13 +1363,13 @@
     if (thanking) return;
     let t, label = "Export video";
     if (paid()) t = handleText ? "Your @name on the video, no watermark." : "No watermark on your videos.";
-    else if (!FREE_EXPORT) t = "Try everything for free. Exporting needs lifetime access: " + PRICE + " once" + (LAUNCH_END > Date.now() ? " until 31 December (then " + PRICE_LATER + ")." : ", no subscription.");
+    else if (!FREE_EXPORT) { const cd = launchLeft(); t = cd ? "Launch offer: lifetime access " + PRICE + " once, then " + PRICE_LATER + ". Ends in <span class=\"wm-cd\">" + cd + "</span>." : "Try everything for free. Exporting needs lifetime access: " + PRICE + " once, no subscription."; }
     else {
       const u = proUses();
       if (u.length) { label = "Export with Pro"; t = "Pro in this video: " + u.join(" · ") + ". Watch it here as much as you like; exporting it needs Pro."; }
       else t = "Free plan: this video can be exported, with a small “Satisfying Laboratory” watermark.";
     }
-    if (t !== hintWas) { hintWas = t; $("slWm").textContent = t; $("slExport").textContent = label; }
+    if (t !== hintWas) { hintWas = t; $("slWm").innerHTML = t; $("slExport").textContent = label; }
   }
 
   /* ------------------------------------------------------------ preview */
@@ -1453,10 +1461,27 @@
     const size = $("ballR"); size.value = Math.min(+size.max, +size.value + 2); size.dispatchEvent(new Event("input", { bubbles: true }));
     $("slLag").hidden = true;   // it comes back by itself if the video is still too heavy
   });
-  let played = false, ticks = 0;
+  let played = false, ticks = 0, watched = 0, nudged = false, lastTick = performance.now();
+  /* After about 10 s of watching (free accounts, once per visit): a word on the preview to export this very video. */
+  const nudge = el("div", { class: "sl-nudge", id: "slNudge", hidden: "" },
+    el("button", { type: "button", class: "nx", "aria-label": "Hide", text: "×" }),
+    el("p", null, el("b", { text: "Like it? " }), "Export this exact video in HD, with no watermark, and post it today."),
+    el("button", { type: "button", class: "sl-btn gold", id: "slNudgeGo", text: "Export it · lifetime " + PRICE }));
+  screen.append(nudge);
+  for (const e of ["click", "pointerdown"]) nudge.addEventListener(e, ev => ev.stopPropagation());   // a tap here never pauses the preview
+  nudge.querySelector(".nx").addEventListener("click", () => { nudge.hidden = true; track("nudge_hide"); });
+  $("slNudgeGo").addEventListener("click", () => { nudge.hidden = true; track("nudge_go"); $("slExport").click(); });
+  try { nudged = sessionStorage.getItem("sl-nudged") === "1"; } catch {}
   setInterval(() => {
     if (++ticks % 3 === 0 && booted) planHint();   // the settings change all the time: the line follows, without weighing on the page
     if (playing && !played) { played = true; track("first_play"); }
+    const nowT = performance.now(), dt = Math.min(1, (nowT - lastTick) / 1000); lastTick = nowT;   // real time, even if this timer is slowed down
+    if (playing && !nudged && !paid() && !FREE_EXPORT && (watched += dt) >= 10) {
+      nudged = true;
+      // on a phone the preview is too small for it: it goes just above the export button instead
+      if (matchMedia("(max-width:700px)").matches) { nudge.classList.add("in-foot"); document.querySelector(".sl-go").before(nudge); }
+      nudge.hidden = false; track("nudge_show"); try { sessionStorage.setItem("sl-nudged", "1"); } catch {}
+    }
     $("slPlay").textContent = playing ? "Pause" : "Play";
     $("slMute").textContent = muted ? "Sound off" : "Sound on";
     screen.classList.toggle("idle", !playing && !busy);
