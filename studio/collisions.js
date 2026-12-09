@@ -52,6 +52,7 @@
       for (let k = 0; k < (pr.n || 2); k++) out.push({
         pose: t => pr.pose(k, t),
         sdf: (x, y, p) => { const d = pr.query(k, x, y, p); N.x = QQ.nx; N.y = QQ.ny; return d; },
+        bound: pr.bound ? p => pr.bound(k, p) : null,   // a circle holding the whole part (see far() in the engine)
         after: !pr.afterSolid || pr.afterSolid(k),
       });
     } else {
@@ -96,7 +97,11 @@
       for (let i = 0; i < n; i++) {
         const b = balls[i];
         if (cyc >= 0 && b.boxed === cyc) continue;
-        const known = b.sx !== undefined, d1 = s.sdf(b.x, b.y, p1);
+        const known = b.sx !== undefined;
+        // far from the part (farther than its radius plus how far it moved): it can neither touch it nor have jumped over
+        // it, so the exact check below would let it go anyway. Same result, much less work in a full ring.
+        if (s.bound) { const B = s.bound(p1); if (B && Math.hypot(b.x - B[0], b.y - B[1]) - B[2] > b.r + 1 + (known ? Math.hypot(b.x - b.sx, b.y - b.sy) : 0)) continue; }
+        const d1 = s.sdf(b.x, b.y, p1);
         let nx = N.x, ny = N.y, wrong = d1 < 0;
         if (!wrong && known) {   // its centre is outside the part: has it just jumped over it? (the engine lets a ball pushed
                                   // deep into a part out by the nearest face, which can be the far one)

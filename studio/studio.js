@@ -60,7 +60,7 @@
     bubbles: "Bubbles", waves: "Waves", constellation: "Constellation", shapes: "Shapes", stripes: "Stripes", dots: "Dots", hex: "Honeycomb", spiral: "Galaxy", orbits: "Orbits",
     matrix: "Code rain", skyline: "City", mountains: "Mountains", topo: "Contours", tunnel: "Tunnel", confetti: "Confetti", comets: "Shooting stars", circuit: "Circuit",
     checker: "Checkerboard", spots: "Spotlights", nebula: "Nebula", mosaic: "Mosaic", warp: "Warp speed", bars: "Equalizer" };
-  const bgSave = () => put(BKEY, JSON.stringify({ mode: BGFX.mode, kind: BGFX.kind, nonce: BGFX.nonce, level: BGFX.level, cycle: BGFX.cycle, speed: BGFX.speed }));
+  const bgSave = () => put(BKEY, JSON.stringify({ mode: BGFX.mode, kind: BGFX.kind, nonce: BGFX.nonce, level: BGFX.level, cycle: BGFX.cycle, speed: BGFX.speed, rainbow: !!BGFX.rainbow }));
   const bgNext = () => { if (BGFX.mode === "random") { BGFX.nonce = (BGFX.nonce | 0) + 1; bgSave(); } };   // the next video gets another background
   const SB_URL = "https://zzilyxgffljteuqemmyd.supabase.co", SB_KEY = "sb_publishable_Q7YdZwFhuRO6Ul2IQJiOIg_5pmZy8SH";   // public values, safe in the page
   const OFFLINE = TEST === "1", MOCK = TEST === "mock" && !!window.SLMockSupabase;
@@ -396,11 +396,40 @@
     { name: "Snow", bg: "#0b0e14", ring: "#ffffff", steel: "chrome", pal: "ice", spoke: "#a9c7ff" },
     { name: "Cherry", bg: "#170207", ring: "#ff2d55", steel: "acier", pal: "ruby", spoke: "#ffd0dc" },
     { name: "Galaxy", bg: "#07051a", ring: "#b04dff", steel: "bleuacier", pal: "abyss", spoke: "#ff5fd2" },
-    { name: "Rainbow", bg: "#08080e", ring: "#ffffff", steel: "chrome", pal: "rainbow", spoke: "#ffd23f" });
+    { name: "Rainbow", bg: "#08080e", ring: "#ffffff", steel: "chrome", pal: "rainbow", spoke: "#ffd23f" },
+    // colour mixes (2026-12-09): two or three families that do not usually go together, for videos that stand out
+    { name: "Vaporwave", bg: "#12061f", ring: "#ff71ce", steel: "chrome", pal: "vapor", spoke: "#01cdfe" },
+    { name: "Synthwave", bg: "#13001f", ring: "#ff9e00", steel: "graphite", pal: "synth", spoke: "#d300c5" },
+    { name: "Peach & Teal", bg: "#06171a", ring: "#ffb38a", steel: "orrose", pal: "peach", spoke: "#2ec4b6" },
+    { name: "Lemon & Grape", bg: "#0f0618", ring: "#f7ff3c", steel: "graphite", pal: "lemongrape", spoke: "#9b5de5" },
+    { name: "Seventies", bg: "#1a0f05", ring: "#f4a261", steel: "cuivre", pal: "seventies", spoke: "#8a9a3a" },
+    { name: "Cotton Candy", bg: "#160d1f", ring: "#a0e7ff", steel: "ivoire", pal: "cotton", spoke: "#ffb6e1" },
+    { name: "Watermelon", bg: "#07140a", ring: "#ff4f6d", steel: "acier", pal: "melon", spoke: "#7bd36b" },
+    { name: "Mint Choc", bg: "#120a06", ring: "#98ffd9", steel: "cuivre", pal: "mintchoc", spoke: "#b07a52" },
+    { name: "UV & Lime", bg: "#050012", ring: "#c6ff00", steel: "graphite", pal: "uvlime", spoke: "#7a00ff" },
+    { name: "Koi", bg: "#02121c", ring: "#ff8c42", steel: "or", pal: "koi", spoke: "#ffffff" },
+    { name: "Holographic", bg: "#0d0d16", ring: "#e0e0ff", steel: "chrome", pal: "holo", spoke: "#ffb3e6" },
+    { name: "Blood Orange", bg: "#040a1f", ring: "#ff5e1a", steel: "bleuacier", pal: "navyorange", spoke: "#4fa3ff" },
+    // more « one colour per hit » ambiances, like Waves (2026-12-09): every crush sends out balls of one colour, and the
+    // next crush a colour far from it, so the ring fills in bold bands
+    { name: "Neon Waves", bg: "#05030c", ring: "#ffffff", steel: "chrome", pal: "wavesNeon", spoke: "#00e5ff" },
+    { name: "Vapor Waves", bg: "#12061f", ring: "#01cdfe", steel: "chrome", pal: "wavesVapor", spoke: "#ff71ce" },
+    { name: "Fire & Ice Waves", bg: "#06070f", ring: "#7af0ff", steel: "acier", pal: "wavesFireIce", spoke: "#ff3b1f" },
+    { name: "Candy Waves", bg: "#140a18", ring: "#ffe15f", steel: "ivoire", pal: "wavesCandy", spoke: "#ff5fa2" },
+    { name: "Opposite Waves", bg: "#0a0a0a", ring: "#ffffff", steel: "graphite", pal: "wavesComplement", spoke: "#ff7a00" },
+    { name: "Retro Waves", bg: "#140c06", ring: "#e9c46a", steel: "cuivre", pal: "wavesRetro", spoke: "#2a9d8f" },
+    { name: "Synth Waves", bg: "#13001f", ring: "#ff2a6d", steel: "graphite", pal: "wavesSynth", spoke: "#05d9e8" },
+    { name: "Pastel Waves", bg: "#15101d", ring: "#ffffff", steel: "ivoire", pal: "wavesCotton", spoke: "#a0e7ff" },
+    { name: "UV Waves", bg: "#050012", ring: "#c6ff00", steel: "graphite", pal: "wavesUV", spoke: "#e100ff" });
   renderPresets();
   const LY_NAMES = ["Pink, violet, blue", "Fire", "Ocean", "Neon green", "Gold", "Ice", "Candy", "Blood & night", "Rainbow", "Black & white"];
   const BALL_PALS = [["rainbow", "Rainbow"], ["neon", "Neon"], ["fire", "Fire"], ["ocean", "Ocean"], ["candy", "Candy"], ["gold", "Gold"], ["ice", "Ice"], ["matrix", "Matrix"], ["ruby", "Ruby"],
-    ["aurora", "Aurora"], ["abyss", "Deep ocean"], ["mono", "One single colour"], ["waves", "Waves: one colour per hit"], ["wavesRainbow", "Rainbow waves"]];
+    ["aurora", "Aurora"], ["abyss", "Deep ocean"],
+    ["vapor", "Mix: vaporwave"], ["synth", "Mix: synthwave"], ["peach", "Mix: peach & teal"], ["lemongrape", "Mix: lemon & grape"], ["seventies", "Mix: seventies"],
+    ["cotton", "Mix: cotton candy"], ["melon", "Mix: watermelon"], ["mintchoc", "Mix: mint choc"], ["uvlime", "Mix: UV & lime"], ["koi", "Mix: koi"],
+    ["holo", "Mix: holographic"], ["navyorange", "Mix: blood orange & navy"], ["mono", "One single colour"], ["waves", "Waves: one colour per hit"], ["wavesRainbow", "Rainbow waves"],
+    ["wavesNeon", "Neon waves"], ["wavesVapor", "Vapor waves"], ["wavesFireIce", "Fire & ice waves"], ["wavesCandy", "Candy waves"], ["wavesComplement", "Opposite waves"],
+    ["wavesRetro", "Retro waves"], ["wavesSynth", "Synth waves"], ["wavesCotton", "Pastel waves"], ["wavesUV", "UV waves"]];
   // settings shared by the crusher versions: the ones behind the videos that got views, with fewer balls (ballR 12 and
   // satMax 1.3 instead of 9.5 and 1.6: about 1,400 balls at the end instead of 2,800), so that slower devices keep up
   // seed 7: with these settings the first ball pops on time with the three crushers (videos of 20 to 22 s)
@@ -488,20 +517,21 @@
         TEXT,
         cat("sound", "Sound", "Every bounce plays the next note of a scale.", [{ t: "own", id: "bnScale", label: "Scale" }, R("bnVol", "Note volume")])] },
   };
-  // Spiral (spiral.js): local only while it is being made (2026-12-09): it exists only with ?local=1 on this computer
-  if (TEST) VARIANTS.spiral = { name: "Spiral", tool: "spiral", defaults: { bgColor: "#04030a", ringColor: "#36e2ff", palette: "neon" },   // the colours of the references: black, cyan track, purple and pink teeth
+  // Spiral (spiral.js): a ring of spikes above a spiral track (online since 2026-12-09)
+  VARIANTS.spiral = { name: "Spiral", tool: "spiral", defaults: { bgColor: "#04030a", ringColor: "#36e2ff", palette: "neon" },   // the colours of the references: black, cyan track, purple and pink teeth
     cats: [THEME,
       cat("ball", "Game", "Ball after ball dies on the spikes of the ring, closer and closer to the opening. Only one gets out, at the very end: the ring falls to dust, and the ball races down the spiral, faster and faster, breaking every tooth, into the sun, which bursts into balls. The video ends right there.",
-        [{ t: "seg", id: "spLen", label: "Video length", options: [["30", "30 s"], ["45", "45 s"], ["60", "1 min"], ["75", "1 min 15"]] }, K("spBallCol", "Ball colour"), C("spCount", "Ball counter")]),
+        [{ t: "seg", id: "spLen", label: "Video length", options: [["30", "30 s"], ["45", "45 s"], ["60", "1 min"], ["75", "1 min 15"]] }, R("spBall", "Ball size (the track widens with it)"), C("spCount", "Ball counter")]),
       cat("arena", "Arena", "The track, its teeth and what is behind them. The spikes of the ring are always a rainbow; the teeth take three colours of the palette.", [PALETTES, K("ringColor", "Track colour"), K("bgColor", "Background colour")]),
       TEXT,
-      cat("sound", "Sound", "Every bounce plays the next note of a well-known tune (public domain, played by the Studio: free to use). The spikes make a dull thud, the plates of the final run a scale going up.", [{ t: "own", id: "spMelody", label: "Melody" }, R("spVol", "Volume")])] };
+      cat("sound", "Sound", "Every bounce plays a bit of your own song, or the next note of a well-known tune (public domain, free to use). A ball that hits a spike cuts the sound dead, with a dull thud.", [{ t: "own", id: "spMusicBox", label: "Your music (every bounce plays it on from where it stopped; a spike stops it dead)" }, C("spMusBounce", "The music plays on each bounce in the ring"), C("spMusPause", "…and pauses when the ball comes down"), C("spMusRun", "The music plays during the runs in the spiral"), C("spMusEnd", "The music plays at the end"),
+        { t: "own", id: "spMelody", label: "Melody, when there is no music of your own" }, R("spVol", "Volume")])] };
   const THEMES = [
     { k: "crusher", name: "Crusher", sub: "Balls multiply until the ring is full", img: "img/crusher.svg", variants: ["paddles", "horseshoes", "jaws", "wiper", "arms", "hooks"] },
     { k: "music", name: "Music", sub: "Your song opens up as the layers break", img: "img/music.svg", variants: ["layers"] },
     { k: "bounce", name: "Bounce", sub: "Every bounce: a bigger ball and a new note", img: "img/bounce.svg", variants: ["grow"] },
   ];
-  if (TEST) THEMES.push({ k: "spiral", name: "Spiral", sub: "Break every plate of the spiral (local test)", img: "img/spiral.svg", variants: ["spiral"] });
+  THEMES.push({ k: "spiral", name: "Spiral", sub: "One ball escapes and races to the sun", img: "img/spiral.svg", variants: ["spiral"] });
   const themeOf = key => THEMES.find(t => t.variants.includes(key));
   let cur = "horseshoes", curCat = "theme", booted = false, touchedColours = false;
   const moreOpen = {}, segState = {};
@@ -901,13 +931,15 @@
         status.textContent = B.mode === "none" ? "No animated background: the plain colour."
           : B.mode === "pick" ? "Always " + name(id) + ". Its layout still changes a little from one video to the next."
           : "This video: " + name(id) + ". Your next video gets another one.";
-        again.hidden = B.mode !== "random"; fStrength.hidden = fCycle.hidden = fSpeed.hidden = B.mode === "none";
+        again.hidden = B.mode !== "random"; fStrength.hidden = fCycle.hidden = fSpeed.hidden = fColours.hidden = B.mode === "none";
         press(modes, B.mode); grid.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", B.mode !== "none" && x.dataset.v === id));
       };
       const changed = () => { bgSave(); if (!playing) renderer.draw(sim); sync(); planHint(); };
       const modes = mk("choices", "Animated background", [["none", "None", "The plain colour"], ["random", "Random", "Another background for every video"], ["pick", "My pick", "Always the one you choose below"]], B.mode,
         v => { B.mode = v; if (v === "pick" && B.shown) B.kind = B.shown; changed(); });
       const fStrength = el("div", { class: "field" }, "Strength", mk("seg", "Strength", [["0", "Subtle"], ["1", "Normal"], ["2", "Strong"]], B.level, v => { B.level = +v; changed(); }));
+      // colours: the ambiance's two colours, or the whole rainbow drifting across the background (the little pictures follow)
+      const fColours = el("div", { class: "field" }, "Colours", mk("seg", "Colours", [["0", "My ambiance"], ["1", "Rainbow"]], B.rainbow ? "1" : "0", v => { B.rainbow = v === "1"; changed(); i = 0; setTimeout(step, 0); }));
       const fCycle = el("div", { class: "field" }, "Change during the video", mk("seg", "Change during the video", [["0", "No"], ["20", "Every 20 s"], ["10", "Every 10 s"]], B.cycle, v => { B.cycle = +v; changed(); }));
       // how fast the background moves: its own clock, from 4 times slower to 4 times faster than the video
       const spIn = el("input", { type: "range", id: "slBgSpeed", min: "0.25", max: "4", step: "0.05" }), spOut = el("output", { for: "slBgSpeed" });
@@ -929,7 +961,7 @@
       B.onShown = () => { if (status.isConnected) sync(); };
       sync();
       const frag = document.createDocumentFragment();
-      frag.append(el("div", { class: "field" }, el("span", null, "Animated background ", FREE_BG ? null : proTag()), modes, status, el("div", { class: "line" }, again)), fStrength, fSpeed, fCycle,
+      frag.append(el("div", { class: "field" }, el("span", null, "Animated background ", FREE_BG ? null : proTag()), modes, status, el("div", { class: "line" }, again)), fColours, fStrength, fSpeed, fCycle,
         el("div", { class: "field bgsf" }, "All the backgrounds, in your colours. Tap one to keep it.", grid));
       return frag;
     }
