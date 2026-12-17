@@ -1819,6 +1819,9 @@
   let asked = "";
   try {
     const q = new URLSearchParams(location.search), m = (q.get("make") || "").toLowerCase();
+    // where the visit comes from (?src=ig from the Instagram bio, through the Bite Force page): noted once with the visit
+    const src = (q.get("src") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 20);
+    if (src) { track("source", src); q.delete("src"); if (!m) { const rest = q.toString(); window.history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash); } }
     if (m) {
       asked = Object.prototype.hasOwnProperty.call(VARIANTS, m) ? m : ((THEMES.find(t => t.k === m) || {}).variants || [""])[0];
       q.delete("make"); const rest = q.toString();

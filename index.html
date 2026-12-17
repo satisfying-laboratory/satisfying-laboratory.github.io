@@ -176,6 +176,16 @@ html.launched .pre,html:not(.launched) .post{display:none!important}
 .ph-dots button[aria-pressed=true]{width:26px;background:var(--gold)}
 .ph-real{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-decoration:none}
 .ph-real:hover{color:var(--text)}
+.igband{text-align:center;padding:26px 0 10px}
+.igband .igk{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin:0 0 8px}
+.igband h2 b{color:#3ee06b}
+.igrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:760px;margin:18px auto 0}
+@media (min-width:700px){.igrow{grid-template-columns:repeat(6,1fr)}}
+.igrow a{position:relative;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:280/426;transition:transform .15s,border-color .15s}
+.igrow a:hover{transform:translateY(-2px);border-color:var(--gold)}
+.igrow img{width:100%;height:100%;object-fit:cover;display:block}
+.igrow span{position:absolute;right:6px;bottom:6px;background:rgba(7,3,10,.82);border-radius:99px;padding:2px 8px;font-size:11.5px;font-weight:800;color:#3ee06b}
+.igband .go{max-width:420px;margin:18px auto 0}
 .foot{font-size:11px;color:var(--mute);text-align:center;margin:0}
 /* phone: a bar that keeps "Open the studio" in reach once the big button has scrolled away */
 .stick{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:15;transform:translateY(160%);transition:transform .3s}
@@ -443,8 +453,17 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb
     </div>
   </div>
 
+  <!-- Instagram, our Bite Force posts (2026-12-17): the proof, and the way to the Bite Force page -->
+  <section class="igband post" aria-label="Our Instagram results">
+    <p class="igk">New · Bite Force</p>
+    <h2><b>34.6M views</b> on Instagram in 6 days</h2>
+    <p class="lead">8 posts, 13K new followers. Animals bite harder and harder real objects: the studio makes these for you.</p>
+    <div class="igrow"><a href="https://www.instagram.com/p/Dg4swWNy9Re/" target="_blank" rel="noopener" aria-label="2.2M views on Instagram"><img src="media/ig/primate-tv.jpg" alt="" loading="lazy" width="280" height="426"><span>2.2M</span></a><a href="https://www.instagram.com/p/Dg3i-GTStpP/" target="_blank" rel="noopener" aria-label="1.3M views on Instagram"><img src="media/ig/monster-blackbox.jpg" alt="" loading="lazy" width="280" height="426"><span>1.3M</span></a><a href="https://www.instagram.com/p/Dg2yOHYyi6x/" target="_blank" rel="noopener" aria-label="2M views on Instagram"><img src="media/ig/dog-tumbler.jpg" alt="" loading="lazy" width="280" height="426"><span>2M</span></a><a href="https://www.instagram.com/p/Dg0E-Smyshr/" target="_blank" rel="noopener" aria-label="7M views on Instagram"><img src="media/ig/bear-tv.jpg" alt="" loading="lazy" width="280" height="426"><span>7M</span></a><a href="https://www.instagram.com/p/DgzcchFyR09/" target="_blank" rel="noopener" aria-label="19.3M views on Instagram"><img src="media/ig/shark-phone.jpg" alt="" loading="lazy" width="280" height="426"><span>19.3M</span></a><a href="https://www.instagram.com/p/DgxieIZyN0Q/" target="_blank" rel="noopener" aria-label="1.5M views on Instagram"><img src="media/ig/strongest-bite.jpg" alt="" loading="lazy" width="280" height="426"><span>1.5M</span></a></div>
+    <div class="go"><a class="btn" href="bite/">See Bite Force</a><p class="fine">Views as shown by Instagram · <a href="https://www.instagram.com/satisfyinglaboratory1/" target="_blank" rel="noopener">@satisfyinglaboratory1</a></p></div>
+  </section>
+
   <ul class="stats" aria-label="The studio in numbers">
-    <li><b>3</b><span class="pre">Themes at launch</span><span class="post">Themes</span></li>
+    <li><b>5</b><span class="pre">Themes at launch</span><span class="post">Themes</span></li>
     <li><b>6</b><span>Crushers</span></li>
     <li><b>42</b><span>Palettes</span></li>
     <li><b>60 fps</b><span>1080 × 1920, with sound</span></li>
