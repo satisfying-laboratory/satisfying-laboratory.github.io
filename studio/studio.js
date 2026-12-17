@@ -106,7 +106,7 @@
   const signedIn = () => OFFLINE || !!user;
   // The Stripe payment link of lifetime access (one payment). Empty = not on sale: the box sends to the waitlist.
   // See _outils/A_FAIRE_A_LA_MAIN.md, part 15.
-  const PAY_LINKS = { lifetime: "https://buy.stripe.com/bJe14naCKegK79M9xfd7q06" };
+  const PAY_LINKS = { lifetime: "https://buy.stripe.com/bJe14naCKegK79M9xfd7q06" };   // $9.99 since 17 December 2026 (the $29.99 link is off)
   // The Stripe customer portal ("https://billing.stripe.com/p/login/..."), where a subscriber changes or cancels their plan.
   // Empty: subscribers are asked to email CONTACT_EMAIL instead. See _outils/A_FAIRE_A_LA_MAIN.md.
   const PORTAL_LINK = "https://billing.stripe.com/p/login/6oU5kD6mu3C679M4cVd7q00";
