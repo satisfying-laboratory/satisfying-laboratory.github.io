@@ -41,7 +41,7 @@
      EXPORTING needs lifetime access, paid once (plan "lifetime" in the profile). Pro subscribers from before (plan "pro")
      keep exporting while their subscription runs. FREE_EXPORT = true would bring back the old free plan below: the free
      account would export Horseshoes up to 40 s, etc., with "Pro" marks on the other options (FREE_KINDS and so on). */
-  const FREE_EXPORT = false, PRICE = "$9.99", PRICE_LATER = "$14.99";
+  const FREE_EXPORT = false, PRICE = "$9.99", PRICE_LATER = "$19.99";
   // The launch offer ends on 31 December 2026 at midnight, Paris time (the same moment as on the home page). The price
   // must really go up in Stripe on 1 January; after that moment the countdown and the launch lines hide themselves.
   const LAUNCH_END = Date.parse("2026-12-31T23:59:59+01:00");
@@ -357,8 +357,9 @@
     }
     return r;
   };
+  const underY = P => P.slBite ? ((P.textBot || "").trim() ? 1752 : 1500) : (P.textBot || "").trim() ? 1668 : 1436;   // Bite Force: under its force meter
   function promo(g, P, under) {   // two small lines, under the badge if there is one
-    const y0 = ((P.textBot || "").trim() ? 1668 : 1436) + (under ? 66 : 0);
+    const y0 = underY(P) + (under ? 66 : 0);
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-over"; g.textAlign = "center"; g.textBaseline = "middle";
     g.shadowColor = "rgba(0,0,0,0.85)"; g.shadowBlur = 8; g.fillStyle = "#fff"; g.globalAlpha = 0.95;
     g.font = '800 30px "Montserrat", "Arial Black", sans-serif'; g.fillText("Made with satisfyinglaboratory.com", W / 2, y0);
@@ -366,7 +367,7 @@
     g.restore();
   }
   function badge(g, P, label, logo) {
-    const y = (P.textBot || "").trim() ? 1668 : 1436;   // right under the ring, or under the bottom text
+    const y = underY(P);   // right under the ring, or under the bottom text
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-over"; g.shadowBlur = 0;
     g.font = '800 30px "Montserrat", "Arial Black", sans-serif'; g.textAlign = "left"; g.textBaseline = "middle";
     const tw = g.measureText(label).width, w = tw + (logo ? 92 : 60), h = 58, x = (W - w) / 2;
@@ -532,6 +533,21 @@
     { k: "bounce", name: "Bounce", sub: "Every bounce: a bigger ball and a new note", img: "img/bounce.svg", variants: ["grow"] },
   ];
   THEMES.push({ k: "spiral", name: "Spiral", sub: "One ball escapes and races to the sun", img: "img/spiral.svg", variants: ["spiral"] });
+  // Bite Force (bite.js, 2026-12-17): a simpler version of our most viral format (45M+ views in 7 days on TikTok,
+  // Instagram and YouTube): animals bite harder and harder real objects, up to the ultimate one
+  VARIANTS.bite = { name: "Bite Force", tool: "bite", defaults: {},
+    cats: [THEME,
+      cat("ball", "Game", "Animal after animal bites a tower of real objects, each one harder than the last, and stops at the first one it can't break. The ultimate object waits at the top: does anyone break it? Real bite forces, real breaking forces. Every Shuffle is a new video: new animals, new objects, a new room.",
+        [S("bfPack", "Who bites", SLBite.PACK_NAMES),
+          { t: "seg", id: "bfLen", label: "Video length", options: [["short", "30–40 s"], ["mid", "45–55 s"], ["long", "65–80 s"]] },
+          { t: "seg", id: "bfEnd", label: "The ultimate object", options: [["rand", "Surprise"], ["yes", "It breaks"], ["no", "Nobody breaks it"]] },
+          C("bfHuman", "A human bites first (people compare themselves and comment)"),
+          A({ t: "seg", id: "bfSide", label: "The animal comes from", options: [["rand", "Either side"], ["left", "The left"], ["right", "The right"]] })]),
+      cat("arena", "Room", "Where the bites happen: a real room in depth. Random gives each video its own room.", [S("bfSet", "Room", [["rand", "A different room each time"], ...SLBite.SET_NAMES.map((n, i) => [String(i), n])])]),
+      TEXT,
+      cat("sound", "Sound", "Real sound effects for every bite and every break. Add your own song if you want one: it plays under the bites, a little quieter at each bite.", [{ t: "own", id: "bfMusicBox", label: "Your music" },
+        A(R("bfMusVol", "Music volume")), R("bfVol", "Sound volume"), A(C("bfBeat", "A beat under the bites (when there is no song)"))])] };
+  THEMES.splice(1, 0, { k: "bite", name: "Bite Force", sub: "Our most viral format: 45M+ views in 7 days", img: "img/bite.jpg", variants: ["bite"] });   // second, right after Crusher (asked 2026-12-17)
   const themeOf = key => THEMES.find(t => t.variants.includes(key));
   let cur = "horseshoes", curCat = "theme", booted = false, touchedColours = false;
   const moreOpen = {}, segState = {};
@@ -677,6 +693,10 @@
       ["How big can it get? 🤯", "Comment your guess 👇"],
       ["It never stops growing 📈", "Until the end 👀"],
       ["Sound on and watch 🎧", "Thank me later 😌"]]};
+  TEXT_IDEAS.bite = [
+    ["Who has the strongest bite? 🦷", "Could you break the first one? 👇"], ["Can anyone break it? 😳", "Comment your guess 👇"],
+    ["Wait for the last one 😳", "Which one surprised you? 👇"], ["Real bite forces 🦷", "What can YOU bite through? 👇"],
+    ["Nobody expected this one 😱", "Guess before the end 👇"], ["Bite force ranked 🦷", "Your animal in the comments 👇"]];
   TEXT_IDEAS.spiral = [
     ["How many balls to break every plate? 🤔", "Comment your guess 👇"], ["Watch until the last plate 😳", "Worth it ✨"],
     ["The spikes take most of them 💀", "Count the survivors 👇"], ["Every ball gets a little further 📈", "Wait for the end 👀"],
@@ -1128,7 +1148,7 @@
     const set = { ...m.set, ...(texts || {}) };
     if (keepColours) for (const k of COLOUR_KEYS) delete set[k];
     applySettings(set);
-    for (const k in set) if (/^sp[A-Z]/.test(k) && $(k)) { $(k).dispatchEvent(new Event("input", { bubbles: true })); $(k).dispatchEvent(new Event("change", { bubbles: true })); }   // Spiral too
+    for (const k in set) if (/^(sp|bf)[A-Z]/.test(k) && $(k)) { $(k).dispatchEvent(new Event("input", { bubbles: true })); $(k).dispatchEvent(new Event("change", { bubbles: true })); }   // Spiral too
     for (const k in set) if (/^bn/.test(k) && $(k)) $(k).dispatchEvent(new Event(k === "bnStrings" || k === "bnCount" || k === "bnScale" ? "change" : "input", { bubbles: true }));   // Bounce keeps its own settings
     if (m.arena) { SLArena.set("style", m.arena.style); if (m.arena.size) setv("slSize", m.arena.size); }
     if (m.ball && BALL_TYPES.some(b => b[0] === m.ball) && m.ball !== ballType) setBallType(m.ball);
@@ -1160,7 +1180,7 @@
   function choose(key, fresh) {
     const v = VARIANTS[key], family = booted && VARIANTS[cur].tool === "crush" && v.tool === "crush"; cur = key; put(VKEY, key);
     setErr(blocker());
-    SLBounce.enable(v.tool === "bounce"); SLSpiral.enable(v.tool === "spiral");
+    SLBounce.enable(v.tool === "bounce"); SLSpiral.enable(v.tool === "spiral"); SLBite.enable(v.tool === "bite");
     setTool(v.tool === "layers" ? "layers" : "crush");
     if (fresh) {
       // texts typed by the user are kept from one theme to the other; so are the colours, between two crushers
@@ -1168,6 +1188,7 @@
       applySettings({ ...texts, ...v.defaults });
       if (v.tool === "bounce") SLBounce.reset();
       if (v.tool === "spiral") SLSpiral.reset();
+      if (v.tool === "bite") SLBite.reset();
       if (!(family && touchedColours)) { touchedColours = false; if (v.preset != null) document.querySelectorAll("#presets button")[v.preset].click(); }
       if (v.lyPreset) { setv("lyPreset", v.lyPreset); segState.lyPreset = v.lyPreset; }
       const mine = myDefaults()[key];   // the person's own defaults for this kind of video
@@ -1537,7 +1558,7 @@
   /* After about 10 s of watching (free accounts, once per visit): a word on the preview to export this very video. */
   const nudge = el("div", { class: "sl-nudge", id: "slNudge", hidden: "" },
     el("button", { type: "button", class: "nx", "aria-label": "Hide", text: "×" }),
-    el("p", null, el("b", { text: "Like it? " }), "Export this exact video in HD, with no watermark, and post it today."),
+    el("p", null, el("b", { text: "Like it? " }), "Export this exact video in HD, with no watermark, and post it today. Our own videos: 45M+ views in 7 days."),
     el("button", { type: "button", class: "sl-btn gold", id: "slNudgeGo", text: "Export it · lifetime " + PRICE }));
   screen.append(nudge);
   for (const e of ["click", "pointerdown"]) nudge.addEventListener(e, ev => ev.stopPropagation());   // a tap here never pauses the preview
@@ -1672,8 +1693,8 @@
     if (OFFLINE || !sb) return;
     try { Promise.resolve(sb.rpc("log_export", { theme: cur })).catch(() => {}); } catch {}
   }
-  const TAGS = { crusher: "#satisfying #oddlysatisfying #physics #asmr #fyp", music: "#satisfying #music #beatdrop #oddlysatisfying #fyp", bounce: "#satisfying #bouncingball #oddlysatisfying #asmr #fyp", spiral: "#satisfying #oddlysatisfying #ballgame #asmr #fyp" };
-  const HOOKS = { crusher: "Wait for it… 😳", music: "Turn the sound on 🔊", bounce: "Watch it grow until the end 🎵", spiral: "How many balls to break them all? 😳" };
+  const TAGS = { crusher: "#satisfying #oddlysatisfying #physics #asmr #fyp", music: "#satisfying #music #beatdrop #oddlysatisfying #fyp", bounce: "#satisfying #bouncingball #oddlysatisfying #asmr #fyp", spiral: "#satisfying #oddlysatisfying #ballgame #asmr #fyp", bite: "#bite #animalfacts #biteforce #satisfying #fyp" };
+  const HOOKS = { crusher: "Wait for it… 😳", music: "Turn the sound on 🔊", bounce: "Watch it grow until the end 🎵", spiral: "How many balls to break them all? 😳", bite: "Who has the strongest bite? 🦷" };
   function resultExtras() {   // a caption to paste, and for the free plan a quiet word about the watermark
     const th = themeOf(cur).k;
     $("slLeft").textContent = "";
