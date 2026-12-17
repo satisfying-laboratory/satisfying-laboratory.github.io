@@ -41,7 +41,7 @@
      EXPORTING needs lifetime access, paid once (plan "lifetime" in the profile). Pro subscribers from before (plan "pro")
      keep exporting while their subscription runs. FREE_EXPORT = true would bring back the old free plan below: the free
      account would export Horseshoes up to 40 s, etc., with "Pro" marks on the other options (FREE_KINDS and so on). */
-  const FREE_EXPORT = false, PRICE = "$29.99", PRICE_LATER = "$39.99";
+  const FREE_EXPORT = false, PRICE = "$9.99", PRICE_LATER = "$14.99";
   // The launch offer ends on 31 December 2026 at midnight, Paris time (the same moment as on the home page). The price
   // must really go up in Stripe on 1 January; after that moment the countdown and the launch lines hide themselves.
   const LAUNCH_END = Date.parse("2026-12-31T23:59:59+01:00");
@@ -106,7 +106,7 @@
   const signedIn = () => OFFLINE || !!user;
   // The Stripe payment link of lifetime access (one payment). Empty = not on sale: the box sends to the waitlist.
   // See _outils/A_FAIRE_A_LA_MAIN.md, part 15.
-  const PAY_LINKS = { lifetime: "https://buy.stripe.com/dRmcN5dOW2y2eCe10Jd7q05" };
+  const PAY_LINKS = { lifetime: "https://buy.stripe.com/bJe14naCKegK79M9xfd7q06" };
   // The Stripe customer portal ("https://billing.stripe.com/p/login/..."), where a subscriber changes or cancels their plan.
   // Empty: subscribers are asked to email CONTACT_EMAIL instead. See _outils/A_FAIRE_A_LA_MAIN.md.
   const PORTAL_LINK = "https://billing.stripe.com/p/login/6oU5kD6mu3C679M4cVd7q00";
@@ -186,7 +186,7 @@
     history();
     $("slProof").hidden = $("slProofNote").hidden = pro;
     launchTick(); clearInterval(launchTimer); if (!pro) launchTimer = setInterval(() => { if (!plans.open) clearInterval(launchTimer); else launchTick(); }, 1000);
-    $("slPlansNote").textContent = pro ? "" : open ? "One payment, no subscription. Tax included. Founding member? Enter your code on the payment page." : "Lifetime access opens soon.";
+    $("slPlansNote").textContent = pro ? "" : open ? "One payment, no subscription. Tax included." : "Lifetime access opens soon.";
     plans.showModal();
   }
   let launchTimer = 0;
